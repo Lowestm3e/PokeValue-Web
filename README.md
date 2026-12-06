@@ -23,6 +23,10 @@ The project aims to provide a clean, modern and intuitive experience, with a foc
 
 PokéValue uses **Material 3 Expressive for Web**, with a dark theme and Google Sans Flex Rounded typography.
 
+## 📈 Development Activity
+
+[![PokéValue Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=Lowestm3e&repo=PokeValue-Web&theme=github-compact&hide_border=true&area=true)](https://github.com/Lowestm3e/PokeValue-Web/graphs/commit-activity)
+
 ## 🌱 Beginner-Friendly Development
 
 PokéValue is developed as a beginner-friendly project, providing an opportunity to learn and explore web development.
