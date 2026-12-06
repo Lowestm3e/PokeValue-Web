@@ -1,4 +1,4 @@
-
+ 
 <div align="center">
 
 <img src="Web%20Banner.svg" width="100%" alt="PokéValue">
@@ -13,6 +13,12 @@ Visit **PokéValue** online:
 
 [https://lowestm3e.github.io/PokeValue-Web/](https://lowestm3e.github.io/PokeValue-Web/)
 
+## 📈 Development Activity
+
+[![PokéValue Development Activity](https://github.pumbas.net/api/contributions/Lowestm3e?colour=D0BCFF&bgColour=211F26&dotColour=EADDFF&days=90&borderRadius=16)](https://github.com/Lowestm3e)
+
+<sub>Recent GitHub contribution activity · Last 90 days</sub>
+
 ## ✨ About
 
 PokéValue is a Pokémon card collection tracking website designed to help collectors keep track of their collections and their estimated value.
@@ -22,10 +28,6 @@ The project aims to provide a clean, modern and intuitive experience, with a foc
 ## 🎨 Design
 
 PokéValue uses **Material 3 Expressive for Web**, with a dark theme and Google Sans Flex Rounded typography.
-
-## 📈 Development Activity
-
-[![PokéValue Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=Lowestm3e&repo=PokeValue-Web&theme=github-compact&hide_border=true&area=true)](https://github.com/Lowestm3e/PokeValue-Web/graphs/commit-activity)
 
 ## 🌱 Beginner-Friendly Development
 
