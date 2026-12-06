@@ -16,20 +16,7 @@ import '../pages/about.css';
   import '@kyralabs/m3e-elements/dialog.js';
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Development snackbar
-    const snackbar = document.querySelector('#pokevalue-snackbar') as
-      | (HTMLElement & {
-          showSnackbar: (options: {
-            message: string;
-            duration: string;
-          }) => void;
-        })
-      | null;
-
-    snackbar?.showSnackbar({
-      message: 'This website is still in development. Please report any issues you find!',
-      duration: 'short'
-    });
+ 
 
     // Information dialog
     const dialog = document.querySelector('#info-dialog') as
@@ -259,8 +246,7 @@ import '../pages/about.css';
   </div>
 </footer>
 
-    <!-- Development snackbar -->
-    <m3e-snackbar-host id="pokevalue-snackbar"></m3e-snackbar-host>
+
   </main>
 
   <!-- Information dialog -->

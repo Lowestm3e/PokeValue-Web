@@ -6,7 +6,7 @@
 
 /* Font registration */
 @font-face {
-  font-family: 'Google Sans Flex Rounded';
+  font-family: 'Google Sans Flex';
   src: url('/PokeValue-Web/fonts/GoogleSansFlex.ttf') format('truetype');
   font-style: normal;
   font-weight: 100 1000;
@@ -141,4 +141,16 @@ select,
   line-height: 16px;
   font-weight: 500;
   letter-spacing: 0.5px;
+}
+body {
+  background: var(--page-background);
+  color: var(--text-primary);
+}
+
+.settings-row {
+  background: var(--card-background);
+}
+
+.settings-info p {
+  color: var(--text-secondary);
 }

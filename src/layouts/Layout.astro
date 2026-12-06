@@ -22,7 +22,9 @@ const selectedPage = currentPath.includes('/mission')
   ? 'mission'
   : currentPath.includes('/about')
     ? 'about'
-    : 'home';
+    : currentPath.includes('/settings')
+      ? 'settings'
+      : 'home';
 ---
 
 <!doctype html>
@@ -33,6 +35,12 @@ const selectedPage = currentPath.includes('/mission')
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#6750A4" />
     <title>{title}</title>
+
+    <!-- Restore saved theme before page rendering -->
+    <script is:inline>
+      const savedTheme = localStorage.getItem('pokevalue-theme') || 'light';
+      document.documentElement.dataset.theme = savedTheme;
+    </script>
   </head>
 
   <body>
@@ -67,6 +75,15 @@ const selectedPage = currentPath.includes('/mission')
         >
           About
         </m3e-navigation-item>
+
+        <m3e-navigation-item
+          value="settings"
+          icon="settings"
+          href="/PokeValue-Web/settings"
+        >
+          Settings
+        </m3e-navigation-item>
+
       </m3e-wide-navigation-rail>
 
       <!-- Main page content -->
@@ -76,7 +93,7 @@ const selectedPage = currentPath.includes('/mission')
 
     </div>
 
-    <!-- Navigation behaviour -->
+    <!-- M3E component behaviour -->
     <script>
       import '@kyralabs/m3e-elements/wide-navigation-rail.js';
 
@@ -93,7 +110,9 @@ const selectedPage = currentPath.includes('/mission')
       });
 
       rail?.addEventListener('expanded-change', (event: Event) => {
-        const { expanded } = (event as CustomEvent<{ expanded: boolean }>).detail;
+        const { expanded } = (
+          event as CustomEvent<{ expanded: boolean }>
+        ).detail;
 
         menu?.setAttribute('aria-expanded', String(expanded));
 
@@ -107,6 +126,19 @@ const selectedPage = currentPath.includes('/mission')
         if (icon) {
           icon.textContent = expanded ? 'menu_open' : 'menu';
         }
+      });
+
+      // Handle theme switch
+      document.addEventListener('change', (event) => {
+        const target = event.target;
+
+        if (!(target instanceof HTMLInputElement)) return;
+        if (target.id !== 'dark-theme-switch') return;
+
+        const theme = target.checked ? 'dark' : 'light';
+
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem('pokevalue-theme', theme);
       });
     </script>
   </body>

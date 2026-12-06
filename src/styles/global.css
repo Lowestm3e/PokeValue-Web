@@ -1,8 +1,58 @@
+
+/* =========================================
+   PokeValue - Global Styles
+   Material 3 Expressive
+   Light & Dark Themes
+   ========================================= */
+
 @import '../../public/m3e.css';
 @import './typography.css';
+
+/* =========================================
+   Light Theme (Default)
+   ========================================= */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --page-background: #f8f7ff;
+  --card-background: #eeedf5;
+  --text-primary: #191a20;
+  --text-secondary: #464650;
+  --accent: #405aab;
+}
+
+/* =========================================
+   Dark Theme
+   ========================================= */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-background: #121318;
+  --card-background: #1c1b20;
+  --text-primary: #e6e1e9;
+  --text-secondary: #c4c0ca;
+  --accent: #b8c5ff;
+}
+
+/* =========================================
+   Global Page Styles
+   ========================================= */
+
+html {
+  background-color: var(--page-background);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 body {
-  background-color: #5f1a1a;
-  color: #ffffff;
+  background-color: var(--page-background);
+  color: var(--text-primary);
   margin: 0;
   min-height: 100vh;
 }
