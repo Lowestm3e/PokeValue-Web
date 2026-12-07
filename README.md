@@ -1,4 +1,3 @@
- 
 <div align="center">
 
 <img src="Web%20Banner.svg" width="100%" alt="PokéValue">
@@ -50,6 +49,13 @@ The codebase is intended to remain approachable and understandable, making it ea
 This repository contains the **PokéValue website only**.
 
 The Android application is maintained separately in its own repository.
+
+## 📚 Project Notice
+
+> [!TIP]
+> **Educational Project**
+>
+> PokéValue is developed as part of a school project. It serves as an opportunity to explore web development, experiment with modern design systems and develop practical programming skills.
 
 ## 📄 License
 
