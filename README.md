@@ -52,10 +52,10 @@ The Android application is maintained separately in its own repository.
 
 ## 📚 Project Notice
 
-> [!TIP]
+> [!NOTE]
 > **Educational Project**
 >
-> PokéValue is developed as part of a school project. It serves as an opportunity to explore web development, experiment with modern design systems and develop practical programming skills.
+> PokéValue is developed as part of a school project. It provides an opportunity to explore web development, experiment with modern design systems and develop practical programming skills.
 
 ## 📄 License
 
