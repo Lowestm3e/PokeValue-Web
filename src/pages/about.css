@@ -474,3 +474,20 @@ td {
     gap: 18px;
   }
 }
+/* Logo visibility */
+.logo-dark {
+  display: block;
+}
+
+.logo-light {
+  display: none;
+}
+
+/* Dark theme */
+[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .logo-dark {
+  display: block;
+}

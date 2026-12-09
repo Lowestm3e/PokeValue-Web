@@ -5,129 +5,176 @@ import './settings.css';
 import '@kyralabs/m3e-css/switch.css';
 import '@kyralabs/m3e-css/linear-progress.css';
 
-const CURRENT_VERSION = '1.0.0';
+const CURRENT_VERSION = '1.1.0';
+const RELEASE_TYPE = 'beta';
 ---
 
 <script>
   import '@kyralabs/m3e-elements/ripple.js';
   import '@kyralabs/m3e-elements/snackbar-host.js';
   import '@kyralabs/m3e-elements/linear-progress.js';
+  import '@kyralabs/m3e-elements/dialog.js';
 
   // =========================================
-  // Theme Switch
+  // Initialise Settings
   // =========================================
 
-  const themeSwitch = document.querySelector<HTMLInputElement>(
-    '#dark-theme-switch'
-  );
+  document.addEventListener('DOMContentLoaded', () => {
+    // Theme Switch
+    const themeSwitch = document.querySelector<HTMLInputElement>(
+      '#dark-theme-switch'
+    );
 
-  const themeIcon = document.querySelector<HTMLElement>(
-    '#dark-mode-icon'
-  );
-
-  function updateThemeIcon(isDark: boolean) {
-    if (themeIcon) {
-      themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+    if (themeSwitch) {
+      themeSwitch.checked =
+        document.documentElement.dataset.theme === 'dark';
     }
-  }
 
-  if (themeSwitch) {
-    themeSwitch.checked =
-      document.documentElement.dataset.theme === 'dark';
+    // =========================================
+    // Information Dialog
+    // =========================================
 
-    updateThemeIcon(themeSwitch.checked);
+    const infoDialog = document.querySelector<
+      HTMLElement & { show: () => void; close: () => void }
+    >('#info-dialog');
 
-    themeSwitch.addEventListener('change', () => {
-      updateThemeIcon(themeSwitch.checked);
+    const openInfoButton = document.querySelector<HTMLButtonElement>(
+      '#open-info-dialog'
+    );
+
+    openInfoButton?.addEventListener('click', () => {
+      infoDialog?.show();
     });
+
+
+// =========================================
+// Update Checker
+// =========================================
+
+// Compare two version numbers
+function compareVersions(a: string, b: string): number {
+  const versionA = a.split('.').map(Number);
+  const versionB = b.split('.').map(Number);
+
+  for (let i = 0; i < 3; i++) {
+    const difference = (versionA[i] ?? 0) - (versionB[i] ?? 0);
+
+    if (difference !== 0) {
+      return Math.sign(difference);
+    }
   }
 
-  // =========================================
-  // Update Checker
-  // =========================================
+  return 0;
+}
 
-  const updateButton = document.querySelector<HTMLButtonElement>(
-    '#check-updates'
-  );
+// Get update checker elements
+const updateButton = document.querySelector<HTMLButtonElement>(
+  '#check-updates'
+);
 
-  const updateStatus = document.querySelector<HTMLElement>(
-    '#update-status'
-  );
+const updateStatus = document.querySelector<HTMLElement>(
+  '#update-status'
+);
 
-  const updateProgress = document.querySelector<HTMLElement>(
-    '#update-progress'
-  );
+const updateProgress = document.querySelector<HTMLElement>(
+  '#update-progress'
+);
 
-  const updateStatusRow = document.querySelector<HTMLElement>(
-    '#update-status-row'
-  );
+const updateStatusRow = document.querySelector<HTMLElement>(
+  '#update-status-row'
+);
 
-  const versionElement = document.querySelector<HTMLElement>(
-    '#site-version'
-  );
+const versionElement = document.querySelector<HTMLElement>(
+  '#site-version'
+);
 
-  const currentVersion =
-    versionElement?.dataset.version ?? '1.0.0';
+// Current website version
+const currentVersion =
+  versionElement?.dataset.version ?? '1.0.0';
 
-  updateButton?.addEventListener('click', async () => {
-    if (!updateStatus || !updateProgress || !updateStatusRow) return;
+// Check for updates
+updateButton?.addEventListener('click', async () => {
+  if (!updateStatus || !updateProgress || !updateStatusRow) return;
 
-    updateButton.disabled = true;
-    updateButton.textContent = 'Checking...';
+  updateButton.disabled = true;
+  updateButton.textContent = 'Checking...';
 
-    updateStatusRow.hidden = false;
-    updateProgress.hidden = false;
-    updateStatus.textContent = 'Checking GitHub releases...';
+  updateStatusRow.hidden = false;
+  updateProgress.hidden = false;
+  updateStatus.textContent = 'Checking GitHub releases...';
 
-    try {
-      const response = await fetch(
-        'https://api.github.com/repos/Lowestm3e/PokeValue-Web/releases/latest'
-      );
+  try {
+    const response = await fetch(
+      'https://api.github.com/repos/Lowestm3e/PokeValue-Web/releases/latest'
+    );
 
-      if (!response.ok) {
-        throw new Error('Could not retrieve the latest release.');
-      }
-
-      const release = await response.json();
-
-      if (!release.tag_name) {
-        throw new Error('The latest release has no version tag.');
-      }
-
-      const latestVersion = release.tag_name.replace(/^v/, '');
-
-      updateProgress.hidden = true;
-
-      if (latestVersion === currentVersion) {
-        updateStatus.textContent =
-          `You're up to date! PokeValue ${currentVersion} is the latest release.`;
-      } else {
-        updateStatus.replaceChildren();
-
-        const message = document.createElement('p');
-        message.textContent = `Update available: ${latestVersion}`;
-
-        const link = document.createElement('a');
-        link.href = release.html_url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = 'View latest release on GitHub';
-
-        updateStatus.append(message, link);
-      }
-    } catch (error) {
-      updateProgress.hidden = true;
-
-      updateStatus.textContent =
-        'Unable to check for updates. Please try again later.';
-
-      console.error(error);
-    } finally {
-      updateButton.disabled = false;
-      updateButton.textContent = 'Check';
+    if (!response.ok) {
+      throw new Error('Could not retrieve the latest release.');
     }
+
+    const release = await response.json();
+
+    if (!release.tag_name || !release.html_url) {
+      throw new Error('The latest release information is incomplete.');
+    }
+
+    const latestVersion = release.tag_name.replace(/^v/, '');
+
+    updateProgress.hidden = true;
+
+    const comparison = compareVersions(
+      latestVersion,
+      currentVersion
+    );
+
+    if (comparison === 0) {
+      updateStatus.textContent =
+        `You're up to date! PokeValue ${currentVersion} is the latest release.`;
+
+    } else if (comparison < 0) {
+      updateStatus.textContent =
+        `You're ahead! PokeValue ${currentVersion} is newer than the latest GitHub release (${latestVersion}).`;
+
+    } else {
+      updateStatus.replaceChildren();
+
+      const message = document.createElement('p');
+      message.textContent = `Update available: ${latestVersion}`;
+
+      const link = document.createElement('a');
+      link.href = release.html_url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'View latest release on GitHub';
+
+      updateStatus.append(message, link);
+    }
+
+  } catch (error) {
+    updateProgress.hidden = true;
+
+    updateStatus.textContent =
+      'Unable to check for updates. Please try again later.';
+
+    console.error(error);
+
+  } finally {
+    updateButton.disabled = false;
+    updateButton.textContent = 'Check';
+  }
+});
+
+    const closeInfoButton = document.querySelector<HTMLButtonElement>(
+  '#close-info-dialog'
+);
+
+closeInfoButton?.addEventListener('click', () => {
+  infoDialog?.close();
+});
   });
+  
 </script>
+
 
 <Layout title="Settings | PokeValue">
 
@@ -140,12 +187,14 @@ const CURRENT_VERSION = '1.0.0';
         class="m3e-icon-button m3e-icon-button--standard"
         aria-label="Expand navigation"
         aria-expanded="false"
+        aria-controls="pokevalue-navigation"
       >
         <span class="m3e-icon" aria-hidden="true">menu</span>
       </button>
 
       <a href="/PokeValue-Web/">
-        <img src="/PokeValue-Web/logo.svg" alt="PokeValue Logo">
+        <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+        <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
       </a>
     </div>
 
@@ -167,6 +216,15 @@ const CURRENT_VERSION = '1.0.0';
       >
         <span class="m3e-icon" aria-hidden="true">info</span>
       </button>
+
+      <button
+        type="button"
+        id="open-info-dialog"
+        class="m3e-icon-button m3e-icon-button--standard m3e-icon-button--size-s"
+        aria-label="Open information dialog"
+      >
+        <span class="m3e-icon" aria-hidden="true">warning</span>
+      </button>
     </div>
   </header>
 
@@ -179,11 +237,6 @@ const CURRENT_VERSION = '1.0.0';
       <h2>Appearance</h2>
 
       <div class="settings-row">
-        <span
-          id="dark-mode-icon"
-          class="material-symbols-rounded"
-        >light_mode</span>
-
         <div class="settings-info">
           <h3>Dark Mode</h3>
           <p>Tick the switch to enable Dark mode.</p>
@@ -191,17 +244,15 @@ const CURRENT_VERSION = '1.0.0';
 
         <label class="m3e-switch">
           <input
-            id="dark-theme-switch"
             class="m3e-switch__input"
             type="checkbox"
+            id="dark-theme-switch"
             role="switch"
-            aria-label="Dark theme"
+            aria-label="Enable dark mode"
           />
 
           <span class="m3e-switch__track" aria-hidden="true">
-            <span class="m3e-switch__handle">
-              <span class="m3e-switch__state"></span>
-            </span>
+            <span class="m3e-switch__handle"></span>
           </span>
         </label>
       </div>
@@ -209,13 +260,13 @@ const CURRENT_VERSION = '1.0.0';
 
     <!-- About Site -->
     <section class="settings-section">
-      <h2>About Site</h2>
+      <h2>About PokeValue-Web</h2>
 
-      <div class="settings-about">
-        <div class="settings-info">
-          <h3>PokeValue-Web</h3>
-          <p>Website information and release details.</p>
-        </div>
+<div class="settings-about">
+  <div class="settings-info">
+    <h3>Current Version</h3>
+    <p>{RELEASE_TYPE.charAt(0).toUpperCase() + RELEASE_TYPE.slice(1)} Preview</p>
+  </div>
 
         <span
           class="settings-version"
@@ -228,26 +279,26 @@ const CURRENT_VERSION = '1.0.0';
 
         <!-- Platform -->
         <div class="settings-row">
-          <span class="material-symbols-rounded">devices</span>
+          <span class="material-symbols-rounded" aria-hidden="true">devices</span>
 
           <div class="settings-info">
             <h3>Platform</h3>
-            <p>Web site</p>
+            <p>Website</p>
           </div>
         </div>
 
         <!-- Update Checker -->
         <div class="settings-row">
-          <span class="material-symbols-rounded">system_update</span>
+          <span class="material-symbols-rounded" aria-hidden="true">new_releases</span>
 
           <div class="settings-info">
-            <h3>Check for Updates</h3>
-            <p>Check GitHub for the latest PokeValue Website release.</p>
+            <h3>Check for Releases</h3>
+            <p>Check GitHub for the latest release</p>
           </div>
 
           <button
             id="check-updates"
-            class="m3e-button m3e-button--outlined"
+            class="m3e-button m3e-button--text"
             type="button"
           >
             Check
@@ -255,13 +306,8 @@ const CURRENT_VERSION = '1.0.0';
         </div>
 
         <!-- Update Status -->
-        <div
-          class="settings-row"
-          id="update-status-row"
-          hidden
-        >
+        <div class="settings-row" id="update-status-row" hidden>
           <div class="update-status-content">
-
             <div id="update-progress" hidden>
               <m3e-linear-progress
                 shape="wavy"
@@ -271,11 +317,46 @@ const CURRENT_VERSION = '1.0.0';
 
             <div id="update-status" aria-live="polite"></div>
 
+            <p>
+              <a href="https://github.com/Lowestm3e/PokeValue-Web/releases">
+                Check out the releases page
+              </a>.
+            </p>
           </div>
         </div>
 
       </div>
     </section>
+
+    <!-- Information Dialog -->
+<m3e-dialog
+  id="info-dialog"
+  headline="Disclaimer"
+>
+  This website is designed for desktop use and is not currently optimised for mobile devices.
+  We apologise for any inconvenience or issues you may experience while using the website.
+
+  <h4><i>Last Updated: 09/12/2026</i></h4>
+
+      <button
+        onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Web/issues/new'"
+        type="button"
+        class="m3e-button m3e-button--tonal"
+        slot="actions"
+      >
+        Add an issue
+      </button>
+            <button
+        id="close-info-dialog"
+        type="button"
+        class="m3e-button m3e-button--outlined"
+        slot="actions"
+      >
+        Go Back
+      </button>
+
+    </m3e-dialog>
+
   </main>
 
   <!-- Footer -->
@@ -283,9 +364,11 @@ const CURRENT_VERSION = '1.0.0';
     <div class="footer-content">
 
       <div class="footer-brand">
-        <a href="/PokeValue-Web/" class="footer-logo">
-          <img src="/PokeValue-Web/logo.svg" alt="PokeValue">
+        <a href="/PokeValue-Web/">
+          <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+          <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
         </a>
+
         <p>Your Pokémon collection, valued.</p>
       </div>
 

@@ -485,3 +485,38 @@
 #update-status-row[hidden] {
   display: none !important;
 }
+
+/* Dark Mode Switch Icons */
+
+.m3e-switch__icon {
+  font-size: 16px;
+  line-height: 1;
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 500,
+    'GRAD' 0,
+    'opsz' 20;
+}
+
+/* Checked: Dark Mode */
+.m3e-switch__icon--checked {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Unchecked: Light Mode */
+.m3e-switch__icon--unchecked {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#info-dialog::part(icon) {
+  color: var(--m3e-sys-color-primary);
+}
+#info-dialog [slot="icon"] {
+  font-family: "Material Symbols Rounded";
+  font-variation-settings: "FILL" 1;
+  font-size: 24px;
+  color: var(--m3e-sys-color-primary);
+}

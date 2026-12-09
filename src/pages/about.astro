@@ -38,46 +38,66 @@ import '../pages/about.css';
 
 <Layout title="About PokeValue">
   <main>
-    <!-- Top app bar -->
-    <header class="m3e-top-app-bar">
-      <div class="m3e-top-app-bar__navigation">
-        <a href="/PokeValue-Web/">
-          <img src="/PokeValue-Web/logo.svg" alt="PokeValue Logo">
-        </a>
-      </div>
 
-      <div class="m3e-top-app-bar__actions">
-        <!-- Report an issue -->
-        <button
-          type="button"
-          class="m3e-icon-button m3e-icon-button--standard m3e-icon-button--size-s"
-          aria-label="Report an issue"
-          onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Android/issues'"
-        >
-          <span class="m3e-icon" aria-hidden="true">bug_report</span>
-        </button>
+<!-- Top app bar -->
+<header class="m3e-top-app-bar">
+  <div class="m3e-top-app-bar__navigation">
 
-        <!-- Return to home -->
-        <button
-          type="button"
-          class="m3e-icon-button m3e-icon-button--standard m3e-icon-button--size-s"
-          aria-label="Go back to home"
-          onclick="window.location.href='/PokeValue-Web/'"
-        >
-          <span class="m3e-icon" aria-hidden="true">home</span>
-        </button>
+    <!-- Expand navigation -->
+    <button
+      type="button"
+      id="navigation-toggle"
+      class="m3e-icon-button m3e-icon-button--standard"
+      aria-label="Expand navigation"
+      aria-expanded="false"
+      aria-controls="navigation-menu"
+    >
+      <span class="m3e-icon" aria-hidden="true">menu</span>
+    </button>
 
-        <!-- Open information dialog -->
-        <button
-          type="button"
-          id="open-info-dialog"
-          class="m3e-icon-button m3e-icon-button--standard m3e-icon-button--size-s"
-          aria-label="Open information dialog"
-        >
-          <span class="m3e-icon" aria-hidden="true">favorite</span>
-        </button>
-      </div>
-    </header>
+    <!-- PokeValue Logo -->
+  
+<a href="/PokeValue-Web/">
+  <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+  <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+</a>
+  </div>
+
+  <div class="m3e-top-app-bar__actions">
+
+    <!-- Report an issue -->
+    <button
+      type="button"
+      class="m3e-icon-button m3e-icon-button--standard m3e-icon-button--size-s"
+      aria-label="Report an issue"
+      onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Android/issues'"
+    >
+      <span class="m3e-icon" aria-hidden="true">bug_report</span>
+    </button>
+
+    <!-- Return to home -->
+    <button
+      type="button"
+      class="m3e-icon-button m3e-icon-button--standard m3e-icon-button--size-s"
+      aria-label="Go back to home"
+      onclick="window.location.href='/PokeValue-Web/'"
+    >
+      <span class="m3e-icon" aria-hidden="true">home</span>
+    </button>
+
+    <!-- Information dialog -->
+    <button
+      type="button"
+      id="open-info-dialog"
+      class="m3e-icon-button m3e-icon-button--standard m3e-icon-button--size-s"
+      aria-label="Open information dialog"
+    >
+      <span class="m3e-icon" aria-hidden="true">campaign</span>
+    </button>
+
+  </div>
+</header>
+
 
     <!-- About content -->
     <section class="about-content">
@@ -225,9 +245,11 @@ import '../pages/about.css';
   <div class="footer-content">
 
     <div class="footer-brand">
-      <a href="/PokeValue-Web/" class="footer-logo">
-        <img src="/PokeValue-Web/logo.svg" alt="PokeValue">
-      </a>
+
+<a href="/PokeValue-Web/">
+  <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+  <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+</a>
       <p>Your Pokémon collection, valued.</p>
     </div>
 
@@ -252,19 +274,33 @@ import '../pages/about.css';
   <!-- Information dialog -->
 <m3e-dialog
   id="info-dialog"
-  headline="A Quick Message"
-  icon="favorite"
-  >
-    This website is made for a school project, where we have to make a website using HTML and CSS. So I thought since I love Material 3 Expressive, why not make a 
-    website with it? And this is the result. Expect the Android App and more soon :)
+  headline="A Quick Message from the Dev"
+  icon="campaign"
+>
+  This website was made for a school project where we had to create a website using HTML and CSS.
 
-    <button
-      type="button"
-      class="m3e-button m3e-button--text"
-      slot="actions"
-      id="close-info-dialog"
-    >
-      Close
-    </button>
-  </m3e-dialog>
+  I also wanted to create an Android app, so I thought it would be a good idea to make a website that provides an overview of the app.
+
+  I'm a huge fan of <b><i>Material 3 Expressive</i></b>, so I found a project that brings M3E to the web and used it to build this website.
+
+  Expect more news and updates soon!
+
+  <button
+    onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Web/discussions/13'"
+    type="button"
+    class="m3e-button m3e-button--tonal"
+    slot="actions"
+  >
+    Send a message
+  </button>
+
+  <button
+    type="button"
+    class="m3e-button m3e-button--outlined"
+    slot="actions"
+    id="close-info-dialog"
+  >
+    Go Back
+  </button>
+</m3e-dialog>
 </Layout>

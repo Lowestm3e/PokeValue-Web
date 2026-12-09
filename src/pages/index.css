@@ -112,7 +112,35 @@ p {
   align-items: center;
   gap: 8px;
 }
+.badges {
+  width: 55%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  margin: 24px auto;
+  object-fit: contain;
+}
+#loading-overlay {
+  position: fixed;
+top: 16px;
+left: 50%;
+transform: translateX(-50%);
+  z-index: 9999;
 
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+
+#loading-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#loading-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 /* M3E split button */
 m3e-split-button {
   display: flex;

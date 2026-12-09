@@ -52,10 +52,22 @@ import '../pages/index.css';
       message: 'This website is still in development. Please report any issues you find!',
       duration: 'short'
     });
+    // Hide loading indicator after 3 seconds
+const loadingIndicator = document.querySelector('#loading-overlay');
+
+setTimeout(() => {
+  loadingIndicator?.classList.add('hidden');
+}, 3000);
   });
 </script>
 
 <Layout title="PokeValue">
+  <div class="loading-indicator-container" id="loading-overlay">
+<m3e-loading-indicator
+  contained
+  aria-label="Loading PokeValue"
+></m3e-loading-indicator>
+</div>
   <main>
     <!-- Top app bar -->
     <header class="m3e-top-app-bar">
@@ -70,9 +82,12 @@ import '../pages/index.css';
           <span class="m3e-icon" aria-hidden="true">menu</span>
         </button>
 
-        <a href="/PokeValue-Web/">
-          <img src="/PokeValue-Web/logo.svg" alt="PokeValue Logo">
-        </a>
+
+<a href="/PokeValue-Web/">
+  <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+  <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+</a>
+
       </div>
 
       <div class="m3e-top-app-bar__actions">
@@ -98,7 +113,8 @@ import '../pages/index.css';
 
     <!-- Hero -->
     <h1>PokeValue</h1>
-    <h2>More than just tracking</h2>
+    <h2><i> More than just tracking</i></h2>
+    <img class="badges  " src="/PokeValue-Web/badges.svg" alt="PokeValue badges">
 
     <!-- Download button -->
     <m3e-split-button
@@ -109,11 +125,11 @@ import '../pages/index.css';
     >
       <m3e-menu>
         <m3e-menu-item value="code">
-          View Android Code
+          PokeValue-Android
         </m3e-menu-item>
 
         <m3e-menu-item value="web-code">
-          View Web Code
+          PokeValue-Web
         </m3e-menu-item>
       </m3e-menu>
     </m3e-split-button>
@@ -122,13 +138,13 @@ import '../pages/index.css';
     <h3>What is PokeValue?</h3>
 
     <p>
-      PokeValue is an app that allows you to track your Pokémon card
-      collection and its value.
+      PokeValue is an <b>Android</b> app that lets users track Pokemon cards, by seeing their current price, future price and so much more
+      
     </p>
 
     <button
       type="button"
-      class="m3e-button m3e-button--filled"
+      class="m3e-button m3e-button--tonal"
       onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Android/blob/main/WhatisPokevalue.md'"
     >
       <span class="m3e-icon">help</span>
@@ -139,17 +155,16 @@ import '../pages/index.css';
     <h3>Our Mission</h3>
 
     <p>
-      When we first thought of creating PokeValue, our goal was to make
-      a simple and effective app that would help users track their cards
-      and understand their collection at a glance.
+      Our mission is to create a simple app with a beautiful design language that users can track Pokemon cards with ease, whilst
+      not having to worry about privacy.
     </p>
 
     <button
       type="button"
-      class="m3e-button m3e-button--filled"
+      class="m3e-button m3e-button--tonal"
       onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Android/blob/main/Mission.md'"
     >
-      <span class="m3e-icon">help</span>
+      <span class="m3e-icon">rocket</span>
       Learn more about the Mission
     </button>
 
@@ -157,11 +172,9 @@ import '../pages/index.css';
     <h3>What Makes Us Different?</h3>
 
     <p>
-      There are many things that make PokeValue unique. We care about
-      our users and always strive to provide the best experience possible.
-      Even the smallest details matter to us. We want PokeValue to be
-      fast, reliable and easy to use. Our goal is to help users find
-      competitive prices across different selling platforms.
+      There are many things that make PokeValue unique. We care about the user, we are not like other companies who want you to pay
+      to just track a card. We know it takes times to find a good price for a card, so we wanted to speed it up. Then we want an app that is easy to use, and has a amazing 
+      design language, that is visually pleasing.
     </p>
 
     <!-- Why Android? -->
@@ -183,9 +196,11 @@ import '../pages/index.css';
   <div class="footer-content">
 
     <div class="footer-brand">
-      <a href="/PokeValue-Web/" class="footer-logo">
-        <img src="/PokeValue-Web/logo.svg" alt="PokeValue">
-      </a>
+<a href="/PokeValue-Web/">
+  <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+  <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+</a>
+
       <p>Your Pokémon collection, valued.</p>
     </div>
 

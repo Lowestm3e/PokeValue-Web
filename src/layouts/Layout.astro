@@ -18,11 +18,11 @@ const { title = 'PokeValue' } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 
-const selectedPage = currentPath.includes('/mission')
+const selectedPage = currentPath.endsWith('/mission') || currentPath.endsWith('/mission/')
   ? 'mission'
-  : currentPath.includes('/about')
+  : currentPath.endsWith('/about') || currentPath.endsWith('/about/')
     ? 'about'
-    : currentPath.includes('/settings')
+    : currentPath.endsWith('/settings') || currentPath.endsWith('/settings/')
       ? 'settings'
       : 'home';
 ---
@@ -34,9 +34,9 @@ const selectedPage = currentPath.includes('/mission')
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#6750A4" />
+
     <title>{title}</title>
 
-    <!-- Restore saved theme before page rendering -->
     <script is:inline>
       const savedTheme = localStorage.getItem('pokevalue-theme') || 'light';
       document.documentElement.dataset.theme = savedTheme;
@@ -62,7 +62,7 @@ const selectedPage = currentPath.includes('/mission')
 
         <m3e-navigation-item
           value="mission"
-          icon="flag"
+          icon="rocket_launch"
           href="/PokeValue-Web/mission"
         >
           Mission
@@ -83,7 +83,6 @@ const selectedPage = currentPath.includes('/mission')
         >
           Settings
         </m3e-navigation-item>
-
       </m3e-wide-navigation-rail>
 
       <!-- Main page content -->
@@ -115,7 +114,6 @@ const selectedPage = currentPath.includes('/mission')
         ).detail;
 
         menu?.setAttribute('aria-expanded', String(expanded));
-
         menu?.setAttribute(
           'aria-label',
           expanded ? 'Collapse navigation' : 'Expand navigation'
@@ -127,6 +125,26 @@ const selectedPage = currentPath.includes('/mission')
           icon.textContent = expanded ? 'menu_open' : 'menu';
         }
       });
+
+      // Fill only the selected navigation icon
+      const updateNavigationIcons = () => {
+        const items = rail?.querySelectorAll('m3e-navigation-item');
+
+        items?.forEach((item) => {
+          const isSelected =
+            item.getAttribute('value') === rail?.getAttribute('selected');
+
+          const icon = item.querySelector<HTMLElement>('.m3e-icon');
+
+          if (icon) {
+            icon.style.fontVariationSettings = isSelected
+              ? "'FILL' 1"
+              : "'FILL' 0";
+          }
+        });
+      };
+
+      updateNavigationIcons();
 
       // Handle theme switch
       document.addEventListener('change', (event) => {
