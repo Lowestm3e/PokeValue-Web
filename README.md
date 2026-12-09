@@ -1,4 +1,3 @@
- 
 <div align="center">
 
 <img src="Web%20Banner.svg" width="100%" alt="PokéValue">
@@ -9,9 +8,9 @@
 
 ## 🌐 Website
 
-Visit **PokéValue** online:
+Visit **PokéValue-Web** online:
 
-[https://lowestm3e.github.io/PokeValue-Web/](https://lowestm3e.github.io/PokeValue-Web/)
+[Open PokéValue-Web](https://lowestm3e.github.io/PokeValue-Web/)
 
 ## 📈 Development Activity
 
@@ -21,35 +20,69 @@ Visit **PokéValue** online:
 
 ## ✨ About
 
-PokéValue is a Pokémon card collection tracking website designed to help collectors keep track of their collections and their estimated value.
+**PokéValue** is an Android application designed to help Pokémon card collectors track and manage their collections. It aims to provide information about individual cards, including their estimated market value, potential future value, rarity and more.
 
-The project aims to provide a clean, modern and intuitive experience, with a focus on simplicity and Material 3 Expressive design.
+**PokéValue-Web** is the companion website for the Android application. It is not the application itself, but rather a place to learn about the project, explore its design decisions and understand the ideas and reasoning behind its development.
 
-## 🎨 Design
+The website serves as an overview of the project, documenting what we do, how we do it and why certain decisions are made.
 
-PokéValue uses **Material 3 Expressive for Web**, with a dark theme and Google Sans Flex Rounded typography.
+## 🎨 Design & Technologies
+
+Both projects follow **Material 3 Expressive (M3E)**, Google's design system focused on expressive interfaces, animations, shapes, typography and components.
+
+### Android Application
+
+The Android application is built using [Jetpack Compose](https://developer.android.com/compose), Google's modern toolkit for building native Android user interfaces.
+
+It uses [Material 3 Expressive](https://developer.android.com/develop/ui/compose/designsystems/material3) for its components, theming, animations and overall visual design.
+
+### Website
+
+PokéValue-Web uses [Astro](https://astro.build/) alongside [Kyra Labs' M3 Expressive for Web](https://m3e.kyralabs.dev/).
+
+The M3 Expressive Web library provides the components, styling and design tokens needed to bring Material 3 Expressive to the web.
+
+### Shared Design Language
+
+Both projects use [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) typography and draw from Google's Material 3 Expressive design language.
+
+Although their underlying technologies differ, the aim is to maintain a consistent visual identity and design experience across both platforms.
 
 ## 🌱 Beginner-Friendly Development
 
-PokéValue is developed as a beginner-friendly project, providing an opportunity to learn and explore web development.
+PokéValue-Web is developed by a beginner in web development, with the aim of learning and improving practical programming skills along the way.
 
-The project is built with a focus on understanding the technologies involved, experimenting with new ideas and gradually improving development skills.
+The website provides an opportunity to explore technologies such as HTML, CSS and JavaScript while experimenting with modern web design and development practices.
 
-The codebase is intended to remain approachable and understandable, making it easier to learn from the development process.
+The codebase is intended to remain approachable and understandable, making it easier to follow the development process, learn from mistakes and gradually build upon existing knowledge.
 
 ## 🛠️ Built With
 
 - [Astro](https://astro.build/)
+- [Jetpack Compose](https://developer.android.com/compose) (Android)
+- [Material 3 Expressive](https://developer.android.com/develop/ui/compose/designsystems/material3)
+- [M3 Expressive for Web](https://github.com/kyra-labs/m3exp-web) (Website)
+- [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex)
 - HTML
 - CSS
 - JavaScript
-- [Material 3 Expressive for Web](https://github.com/KyraLabs)
+- Kotlin (Android)
 
-## 📁 Project
+## 📁 Project Structure
 
-This repository contains the **PokéValue website only**.
+PokéValue is maintained across separate repositories:
 
-The Android application is maintained separately in its own repository.
+- **PokéValue-Web:** The website and project documentation.
+- **PokéValue-Android:** The native Android application.
+
+Each repository has its own development process and responsibilities.
+
+## 📚 Project Notice
+
+> [!NOTE]
+> **Educational Project**
+>
+> PokéValue is being developed as part of a school project. It provides an opportunity to explore Android and web development, experiment with modern design systems and develop practical programming skills.
 
 ## 📄 License
 
