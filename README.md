@@ -5,7 +5,14 @@
 **Your Pokémon collection, valued.**
 
 </div>
-
+> [!WARNING]
+> **PokeValue-Web is currently under maintenance.**
+>
+> The website is temporarily unavailable while we prepare for the upcoming **v1.1.0 Stable Release**.
+>
+> **Expected return:** 20 December 2026 at 10:00 AM (UK time).
+>
+> Thank you for your patience!
 ## 🌐 Website
 
 Visit **PokéValue-Web** online:
