@@ -9,7 +9,7 @@
 /* =========================================
    Typography
    ========================================= */
-
+@import '@kyralabs/m3e-css/button-group.css';
 .settings-container,
 .settings-container * {
   font-family: 'Google Sans Flex', sans-serif;
@@ -35,10 +35,10 @@
 .settings-container > h1 {
   width: 100%;
   margin: 0 0 36px;
-  text-align: left;
-  font-size: 36px;
+  text-align: center;
+  font-size: 60px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.4;
   letter-spacing: -0.7px;
   color: var(--m3e-sys-color-on-surface);
 }
@@ -46,7 +46,7 @@
 .settings-header {
   width: 100%;
   margin: 0 0 36px;
-  text-align: left;
+  text-align: center;
 }
 
 .settings-header h1 {
@@ -121,10 +121,29 @@
    Setting Row Corners
    ========================================= */
 
-/* Dark Mode: equal radius on all four corners */
+/* Theming: connected cards */
 
-.settings-section:first-of-type > .settings-row {
-  border-radius: 20px;
+.settings-card-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--m3e-sys-color-surface-container);
+}
+
+.settings-card-group .settings-row {
+  margin: 0;
+  border-radius: 4px;
+}
+
+.settings-card-group .settings-row:first-child {
+  border-radius: 24px 24px 4px 4px;
+}
+
+.settings-card-group .settings-row:last-child {
+  border-radius: 4px 4px 24px 24px;
 }
 
 /* About Site: connected card styling */
@@ -273,6 +292,21 @@
 .settings-about-details .settings-row {
   min-height: 80px;
   padding: 16px 20px;
+}
+
+/* =========================================
+   Setting Row Icons
+   ========================================= */
+
+.settings-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  min-width: 24px;
+  font-size: 24px;
+  line-height: 1;
 }
 
 /* =========================================
@@ -465,6 +499,7 @@
 #update-status-row[hidden] {
   display: none !important;
 }
+
 /* =========================================
    Wavy Update Progress
    ========================================= */
@@ -486,7 +521,15 @@
   display: none !important;
 }
 
-/* Dark Mode Switch Icons */
+/* =========================================
+   Dark Mode Switch Icons
+   ========================================= */
+
+.m3e-switch__handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .m3e-switch__icon {
   font-size: 16px;
@@ -499,24 +542,287 @@
 }
 
 /* Checked: Dark Mode */
+
 .m3e-switch__icon--checked {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
 }
 
 /* Unchecked: Light Mode */
+
 .m3e-switch__icon--unchecked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
+
+/* Show Dark Mode Icon */
+
+.m3e-switch__input:checked + .m3e-switch__track
+.m3e-switch__handle .m3e-switch__icon--checked {
+  display: inline-flex;
+}
+
+/* Hide Light Mode Icon */
+
+.m3e-switch__input:checked + .m3e-switch__track
+.m3e-switch__handle .m3e-switch__icon--unchecked {
+  display: none;
+}
+/* =========================================
+   Information Dialog
+   ========================================= */
+
 #info-dialog::part(icon) {
   color: var(--m3e-sys-color-primary);
 }
+
 #info-dialog [slot="icon"] {
   font-family: "Material Symbols Rounded";
   font-variation-settings: "FILL" 1;
   font-size: 24px;
   color: var(--m3e-sys-color-primary);
 }
+/* =========================================
+   Update Checker
+   ========================================= */
+
+.release-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.release-status-message {
+  flex: 1;
+  margin: 0;
+}
+
+.release-details {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.release-details[hidden] {
+  display: none;
+}
+
+.release-details h4 {
+  margin: 0 0 12px;
+}
+
+.release-changelog {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.release-changelog h1,
+.release-changelog h2,
+.release-changelog h3,
+.release-changelog h4 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.release-changelog ul,
+.release-changelog ol {
+  padding-left: 24px;
+}
+
+.release-changelog li {
+  margin-bottom: 6px;
+}
+
+.release-changelog a,
+.release-github-link {
+  color: var(--md-sys-color-primary);
+}
+
+.release-changelog pre {
+  padding: 12px;
+  border-radius: 12px;
+  overflow-x: auto;
+  background: var(--md-sys-color-surface-container);
+}
+
+.release-changelog blockquote {
+  margin-left: 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--md-sys-color-outline);
+}
+
+.release-github-link {
+  display: inline-block;
+  margin-top: 16px;
+}
+/* Section headings */
+.settings-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.settings-heading-shape {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #8c2638;
+}
+
+.settings-heading-shape svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #ffd9df;
+  overflow: visible;
+}
+
+.settings-heading-shape .material-symbols-rounded {
+  position: relative;
+  z-index: 1;
+  font-size: 27px;
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 500;
+}
+
+.settings-section-heading h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Theming: Rose */
+[data-theme="dark"] .settings-heading-shape:not(.about-shape) {
+  color: #ffb2bf;
+}
+
+[data-theme="dark"] .settings-heading-shape:not(.about-shape) svg {
+  fill: #601d2b;
+}
+
+/* About: Yellow / Orange */
+.about-shape {
+  color: #754500;
+}
+
+.about-shape svg {
+  fill: #ffdf9e;
+}
+
+.about-shape .material-symbols-rounded {
+  color: #754500;
+}
+
+/* About: Dark mode */
+[data-theme="dark"] .about-shape {
+  color: #ffdb9e;
+}
+
+[data-theme="dark"] .about-shape svg {
+  fill: #624000;
+}
+
+[data-theme="dark"] .about-shape .material-symbols-rounded {
+  color: #ffdb9e;
+}
+.disclaimer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+}
+
+.disclaimer-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.disclaimer-list .material-symbols-rounded {
+  flex-shrink: 0;
+  font-size: 24px;
+  color: var(--m3e-color-primary);
+}
+
+.disclaimer-list strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.disclaimer-list p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--m3e-color-on-surface-variant);
+}
+.disclaimer-updated {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--m3e-color-outline-variant);
+  color: var(--m3e-color-on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.disclaimer-updated .material-symbols-rounded {
+  font-size: 18px;
+}
+/* Connected buttons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 24px auto;
+}
+
+.button-group .m3e-button {
+  margin: 0;
+  border-radius: 4px;
+  transition: transform 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.button-group .m3e-button:first-child {
+  border-radius: 24px 4px 4px 24px;
+}
+
+.button-group .m3e-button:last-child {
+  border-radius: 4px 24px 24px 4px;
+}
+
+/* Button press animation */
+.button-group .m3e-button:active {
+  transform: scale(1.12) rotate(-3deg);
+}
+
+/* Alternate rotation for the second button */
+.button-group .m3e-button:last-child:active {
+  transform: scale(1.12) rotate(3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-group .m3e-button {
+    transition: none;
+  }
+}
+#disclaimer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin: 20px 0 0;
+}
+

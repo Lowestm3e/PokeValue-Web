@@ -43,31 +43,55 @@ import '../pages/index.css';
       | (HTMLElement & {
           showSnackbar: (options: {
             message: string;
-            duration: string;
-          }) => void;
+            actionLabel: string;
+            duration: 'short' | 'long' | 'indefinite';
+          }) => Promise<'action-performed' | 'dismissed'>;
         })
       | null;
 
-    snackbar?.showSnackbar({
-      message: 'This website is still in development. Please report any issues you find!',
-      duration: 'short'
-    });
-    // Hide loading indicator after 3 seconds
-const loadingIndicator = document.querySelector('#loading-overlay');
+    if (snackbar) {
+      void (async () => {
+        const result = await snackbar.showSnackbar({
+          message: 'PokeValue is still under development. Found a bug or have feedback?',
+          actionLabel: 'Report Issue',
+          duration: 'short'
+        });
 
-setTimeout(() => {
-  loadingIndicator?.classList.add('hidden');
-}, 3000);
+        if (result === 'action-performed') {
+          window.open(
+            'https://github.com/Lowestm3e/PokeValue-Web/issues/new',
+            '_blank',
+            'noopener,noreferrer'
+          );
+        }
+      })();
+    }
+
+    // Hide loading indicator when the page has finished loading
+    const loadingIndicator = document.querySelector('#loading-overlay');
+
+    function hideLoadingIndicator() {
+      loadingIndicator?.classList.add('hidden');
+    }
+
+    if (document.readyState === 'complete') {
+      hideLoadingIndicator();
+    } else {
+      window.addEventListener('load', hideLoadingIndicator, {
+        once: true
+      });
+    }
   });
 </script>
 
 <Layout title="PokeValue">
   <div class="loading-indicator-container" id="loading-overlay">
-<m3e-loading-indicator
-  contained
-  aria-label="Loading PokeValue"
-></m3e-loading-indicator>
-</div>
+    <m3e-loading-indicator
+      contained
+      aria-label="Loading PokeValue"
+    ></m3e-loading-indicator>
+  </div>
+
   <main>
     <!-- Top app bar -->
     <header class="m3e-top-app-bar">
@@ -82,12 +106,10 @@ setTimeout(() => {
           <span class="m3e-icon" aria-hidden="true">menu</span>
         </button>
 
-
-<a href="/PokeValue-Web/">
-  <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
-  <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
-</a>
-
+        <a href="/PokeValue-Web/">
+          <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+          <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+        </a>
       </div>
 
       <div class="m3e-top-app-bar__actions">
@@ -113,8 +135,8 @@ setTimeout(() => {
 
     <!-- Hero -->
     <h1>PokeValue</h1>
-    <h2><i> More than just tracking</i></h2>
-    <img class="badges  " src="/PokeValue-Web/badges.svg" alt="PokeValue badges">
+    <h2><i>More than just tracking cards</i></h2>
+    <img class="badges" src="/PokeValue-Web/badges.svg" alt="PokeValue badges">
 
     <!-- Download button -->
     <m3e-split-button
@@ -138,8 +160,8 @@ setTimeout(() => {
     <h3>What is PokeValue?</h3>
 
     <p>
-      PokeValue is an <b>Android</b> app that lets users track Pokemon cards, by seeing their current price, future price and so much more
-      
+      PokeValue is an <b>Android</b> app that lets users track Pokemon cards,
+      by seeing their current price, future price and so much more.
     </p>
 
     <button
@@ -155,8 +177,9 @@ setTimeout(() => {
     <h3>Our Mission</h3>
 
     <p>
-      Our mission is to create a simple app with a beautiful design language that users can track Pokemon cards with ease, whilst
-      not having to worry about privacy.
+      Our mission is to create a simple app with a beautiful design language
+      that users can track Pokemon cards with ease, whilst not having to worry
+      about privacy.
     </p>
 
     <button
@@ -172,52 +195,48 @@ setTimeout(() => {
     <h3>What Makes Us Different?</h3>
 
     <p>
-      There are many things that make PokeValue unique. We care about the user, we are not like other companies who want you to pay
-      to just track a card. We know it takes times to find a good price for a card, so we wanted to speed it up. Then we want an app that is easy to use, and has a amazing 
-      design language, that is visually pleasing.
+      There are many things that make PokeValue unique. We care about the user.
+      We are not like other companies who want you to pay to just track a card.
+      We know it takes time to find a good price for a card, so we wanted to
+      speed it up. We also want an app that is easy to use and has an amazing
+      design language that is visually pleasing.
     </p>
 
     <!-- Why Android? -->
     <h3>Why Android?</h3>
 
     <p>
-      We chose Android because of its flexibility, customisation, and
-      powerful ecosystem. It gives us the freedom to create a native
-      experience, experiment with new ideas, and make full use of
-      Material 3 Expressive to deliver an experience that feels modern,
-      familiar, and enjoyable to use.
+      We chose Android due to its flexibility, customization and easy-to-use app distribution system (APKS, Google Play Store, ETC). It gives us the freedom 
+      to create a native experience where we can experiment with new ideas, and make full use of Material 3 Expressive.
+      It is so we can deliver an experience that feels easy and enjoyable to use.
     </p>
-
-
   </main>
 
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="footer-content">
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="/PokeValue-Web/">
+          <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+          <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+        </a>
 
-    <div class="footer-brand">
-<a href="/PokeValue-Web/">
-  <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
-  <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
-</a>
+        <p>Your Pokémon collection, valued.</p>
+      </div>
 
-      <p>Your Pokémon collection, valued.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/PokeValue-Web/">Home</a>
+        <a href="/PokeValue-Web/mission">Our Mission</a>
+        <a href="/PokeValue-Web/about">About</a>
+        <a href="https://github.com/Lowestm3e/PokeValue-Web">GitHub</a>
+      </nav>
     </div>
 
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="/PokeValue-Web/">Home</a>
-      <a href="/PokeValue-Web/mission">Our Mission</a>
-      <a href="/PokeValue-Web/about">About</a>
-      <a href="https://github.com/Lowestm3e/PokeValue-Web">GitHub</a>
-    </nav>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 PokeValue. All rights reserved.</p>
-    <p>Made with care for Pokémon collectors.</p>
-  </div>
-</footer>
+    <div class="footer-bottom">
+      <p>© 2026 PokeValue. All rights reserved.</p>
+      <p>Made with care for Pokémon collectors.</p>
+    </div>
+  </footer>
 
   <!-- Snackbar -->
   <m3e-snackbar-host id="pokevalue-snackbar"></m3e-snackbar-host>

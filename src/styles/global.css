@@ -1,6 +1,6 @@
 
 /* =========================================
-   PokeValue - Global Styles
+   PokeValue | Global Styles
    Material 3 Expressive
    Light & Dark Themes
    ========================================= */
@@ -9,7 +9,7 @@
 @import './typography.css';
 
 /* =========================================
-   Light Theme (Default)
+   Theme Tokens
    ========================================= */
 
 :root,
@@ -18,32 +18,35 @@
 
   --page-background: #f8f7ff;
   --card-background: #eeedf5;
+
   --text-primary: #191a20;
   --text-secondary: #464650;
+
   --accent: #405aab;
 }
-
-/* =========================================
-   Dark Theme
-   ========================================= */
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --page-background: #121318;
+  --page-background: #141218;
   --card-background: #1c1b20;
+
   --text-primary: #e6e1e9;
   --text-secondary: #c4c0ca;
+
   --accent: #b8c5ff;
 }
 
 /* =========================================
-   Global Page Styles
+   Global Document Styles
    ========================================= */
 
 html {
+  min-height: 100%;
   background-color: var(--page-background);
+  color: var(--text-primary);
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 html[data-theme="dark"] {
@@ -51,11 +54,21 @@ html[data-theme="dark"] {
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
+
   background-color: var(--page-background);
   color: var(--text-primary);
-  margin: 0;
-  min-height: 100vh;
+
+  font-family: 'Google Sans Flex', sans-serif;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
 }
+
 /* =========================================
    Theme-aware Logos
    ========================================= */
@@ -75,6 +88,25 @@ html[data-theme="light"] .logo-dark {
 html[data-theme="light"] .logo-light {
   display: block;
 }
+
+/* =========================================
+   Navigation
+   ========================================= */
+
 m3e-navigation-item[selected] .m3e-icon {
   font-variation-settings: 'FILL' 1;
+}
+
+/* =========================================
+   Accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
 }

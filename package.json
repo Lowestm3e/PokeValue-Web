@@ -12,9 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@kyralabs/m3e-css": "^1.8.0",
+    "@kyralabs/m3e-elements": "^1.8.0",
     "@kyralabs/m3e-shapes": "^1.8.0",
     "@kyralabs/m3e-tokens": "^1.8.0",
     "@kyralabs/m3exp-web": "^1.8.0",
-    "astro": "^7.4.14"
+    "astro": "^7.5.2"
   }
 }

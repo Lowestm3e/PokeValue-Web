@@ -12,22 +12,22 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Original Page Colours */
-  --page-background: #f8f7ff;
-  --card-background: #eeedf5;
-  --text-primary: #191a20;
-  --text-secondary: #464650;
-  --accent: #405aab;
+  /* Page Colours */
+  --page-background: #e9e5e6;
+  --card-background: #ded9db;
+  --text-primary: #21191a;
+  --text-secondary: #514749;
+  --accent: #a52e45;
 
   /* Red M3 Expressive Button Colours */
-  --m3e-sys-color-primary: #c65368;
+  --m3e-sys-color-primary: #a9364d;
   --m3e-sys-color-on-primary: #ffffff;
-  --m3e-sys-color-primary-container: #ffdadf;
-  --m3e-sys-color-on-primary-container: #400014;
+  --m3e-sys-color-primary-container: #f3c6cd;
+  --m3e-sys-color-on-primary-container: #390914;
 
-  --m3e-sys-color-secondary: #85515b;
-  --m3e-sys-color-secondary-container: #ffdadf;
-  --m3e-sys-color-on-secondary-container: #321017;
+  --m3e-sys-color-secondary: #75434d;
+  --m3e-sys-color-secondary-container: #ebc5cb;
+  --m3e-sys-color-on-secondary-container: #2e1017;
 }
 
 /* =========================================

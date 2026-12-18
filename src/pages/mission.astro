@@ -2,12 +2,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../pages/mission.css';
+import '@kyralabs/m3e-css/button-group.css';
 ---
 
 <script>
   import '@kyralabs/m3e-elements/ripple.js';
   import '@kyralabs/m3e-elements/snackbar-host.js';
-  
+  import '@kyralabs/m3e-elements/button-group.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const missionActions = document.querySelector('#mission-actions');
+
+  missionActions?.addEventListener('action', (event) => {
+    const action = (event as CustomEvent<{ value: string }>).detail?.value;
+
+    if (action === 'scroll-top') {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+  });
+});
 </script>
 
 <Layout title="Our Mission | PokeValue">
@@ -46,10 +62,10 @@ import '../pages/mission.css';
       <button
         type="button"
         class="m3e-icon-button m3e-icon-button--standard"
-        aria-label="About PokeValue"
-        onclick="window.location.href='/PokeValue-Web/about'"
+        aria-label="Home of PokeValue"
+        onclick="window.location.href='/PokeValue-Web/'"
       >
-        <span class="m3e-icon" aria-hidden="true">info</span>
+        <span class="m3e-icon" aria-hidden="true">home</span>
       </button>
     </div>
   </header>
@@ -61,99 +77,111 @@ import '../pages/mission.css';
 
     <h2>Why PokeValue exists</h2>
     <p>
-      Pokémon card collecting is more than simply owning cards. Every collection is different, whether it contains a handful of favourites, valuable rarities, or hundreds of cards collected over many years.
-
-      However, keeping track of a collection, understanding its estimated value, and monitoring its progress can become difficult when information is spread across different platforms.
-
-      PokeValue aims to bring that experience together.
-
-      Our mission is to make Pokémon card collection management more accessible, organised, and enjoyable by providing a simple place to manage collections and explore their value.
+        Pokemon card collecting is fun, until you have to find a price. Every colletion is diffrent, sometimes you get a
+        rare card, or sometimes you get the same card as always.
+        But that is what <i>makes it fun.</i> So we thought lets create an app that can track Pokemon card's price, estimated future value too!
+        We want to make a simple place to manage all your cards and always be on top with their prices.
     </p>
 
     <h2>Our Vision</h2>
     <p>
-      We envision PokeValue as a convenient companion for Pokémon card collectors.
-
-      A place where users can:
-
-      Keep their collections organised.
-      Track the cards they own.
-      Understand the estimated value of their collections.
-      Explore useful collection statistics and insights.
-      Monitor changes in their collection over time.
-      Enjoy a clean and intuitive experience.
-
-      The aim is not to overwhelm users with unnecessary information, but to make the information that matters easier to access.
+      We want PokeValue to be a companion (<i>without AI of course</i>) that they can open any time and get to the second scores.
+      It should be a place where they can keep their collections organised, without having a complex series of tasks before it.
+      A place where they track the cards they own, and actually understand why they cost HIGH or LOW.
+      They should be able to Explore <b>USEFUL</b> collections statistics and insights.
     </p>
 
     <h2>Our Principles</h2>
 
     <h3>Simplicity</h3>
     <p>
-      Managing a collection should not feel like a complicated task. PokeValue aims to make everyday actions straightforward, with clear navigation and accessible features.
+      Managing a collection should not be complex. We aim to make everyday actions straightforward, and not clutter
     </p>
 
     <h3>Transparency</h3>
     <p>
-      Collection valuations should be presented as estimates rather than guaranteed prices. Users should be able to understand that card values can change depending on market conditions, card condition, and demand.
+      We want users to know what they are seeing and why they are seeing it. They should be able to understand that values can change depending on market conditions, card conditions and demand.
     </p>
 
     <h3>Good Design</h3>
     <p>
-      Design is an important part of the PokeValue experience. We aim to create an interface that is consistent, accessible, and enjoyable to use.
-
-      Our design direction follows Material 3 Expressive principles, using thoughtful layouts, expressive components, and carefully considered typography.
+      Design is an important part of the experience. We want to create an interface that is consistent, accesible, and most import enjoyable to use. Our design uses Material 3 Expressive principles,
+      thoughtful animations, expressive components, and rounded typography.
     </p>
 
     <h3>Continuous Improvement</h3>
     <p>
-      PokeValue is an evolving project. We believe that useful software should continue to improve through testing, refinement, and new ideas.
-
-      Features and design decisions may change as the project develops.
+      PokeValue is an evolving project. We believe that good software, can only be called good when it has lots of changes, testing, refinements and new ideas. That is how we think any or every 
+      software should go like. You cannot have a cake by just cracking an egg.
     </p>
 
     <h2>Who is <i>PokeValue</i> for?</h2>
     <p>
-      PokeValue is intended for Pokémon card collectors who want a more organised way to manage their collections.
-
-      Whether someone is just starting their collection or has been collecting for years, the goal is to provide a useful and approachable experience.
+     PokeValue is intended and always willbe for Pokemon card collectors who want a more ad-free, clean, and a better organized way to manage their colletions. Wheter if they are just starting to collect cards, or have been doing it for
+     years on end. The goal is and always will be to <i><b>provide a useful and approachable experience</b></i>
     </p>
 
     <h2>Looking Ahead</h2>
     <p>
       PokeValue is being developed with room to grow.
-
-      As development progresses, we aim to refine existing functionality, improve the overall experience, and explore additional ways to help users understand their collections.
-
-      Our priorities will remain centred around usability, reliability, and meaningful features.
+      As we continue to add changes, our most important thing to refine existing functionality and improve the overall experience. Whether its the app itself, or this website.
     </p>
 
     <h2>Our commitment</h2>
     <p>
-      We want PokeValue to remain focused on what matters most: helping collectors manage and understand their Pokémon card collections.
+        We want PokeValue to remain focused on what actually matters most, which is to help collectors manage and understand their Pokemon card's.
+        Instead of showing them an AI overview, or useless things that they do not need.
+        Every update, we aim to get closer and closer to the goal of "providing a better experience for all"
+    </p>
+<button
+  type="button"
+  class="m3e-icon-button m3e-icon-button--tonal m3e-icon-button--size-m"
+  aria-label="Commitment information"
+  aria-pressed="false"
+  onclick="
+    const content = document.getElementById('commitment-help');
+    content.classList.toggle('hidden');
+    content.inert = content.classList.contains('hidden');
+    this.setAttribute('aria-pressed', !content.classList.contains('hidden'));
+  "
+>
+  <span class="m3e-icon" aria-hidden="true">auto_awesome</span>
+</button>
 
-      Every feature should have a purpose, every design decision should improve the experience, and every update should move the project closer to its vision.
+<div id="commitment-help" class="hidden" inert>
+  <div>
+    <h4>Our take on AI</h4>
+
+    <p>
+      We personally believe that AI is not bad (if used for the right reasons), so we thought we should be clear and tell you what we use Artificial Intelligence for.
     </p>
 
-    <div class="button-group">
-      <button
-        type="button"
-        class="m3e-button m3e-button--filled"
-        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-      >
-        <span class="m3e-icon" aria-hidden="true">arrow_upward</span>
-        Back to top
-      </button>
+    <h5>What we use it for</h5>
+    <ul>
+      <li>We use it for CSS, as it is still something we are learning.</li>
+      <li>New components or finding things.</li>
+      <li> When we need help with an <strong>massive</strong> error</li>
+    </ul>
 
-      <button
-        type="button"
-        class="m3e-button m3e-button--filled"
-        onclick="window.open('https://github.com/Lowestm3e/PokeValue-Android/blob/main/Mission.md', '_blank')"
-      >
-        <span class="m3e-icon" aria-hidden="true">open_in_new</span>
-        View in GitHub
-      </button>
-    </div>
+    <h5>What we do not use it for</h5>
+    <ul>
+      <li>We do not use it to write whole pages of code.</li>
+      <li>We do not use it to copy.</li>
+    </ul>
+  </div>
+</div>
+<m3e-button-group
+  id="mission-actions"
+  class="mission-actions"
+  variant="standard"
+  size="s"
+  button-variant="tonal"
+  label="Mission actions"
+>
+  <m3e-button-group-item value="scroll-top" icon="arrow_upward">
+    Scroll Up
+  </m3e-button-group-item>
+</m3e-button-group>
 
   </main>
 

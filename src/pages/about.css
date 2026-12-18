@@ -24,13 +24,17 @@ p, a, button, input, textarea, select, li, span {
 }
 
 /* Preserve Material Symbols icon font */
-.m3e-icon {
+.m3e-icon,
+.material-symbols-rounded {
   font-family: 'Material Symbols Rounded' !important;
+  font-weight: normal;
+  font-style: normal;
   font-variation-settings:
     'FILL' 0,
     'wght' 400,
     'GRAD' 0,
     'opsz' 24;
+  line-height: 1;
 }
 
 /* Main page content */
@@ -365,27 +369,6 @@ td {
     gap: 8px;
   }
 }
-.button-group {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2px;
-  margin: 24px auto;
-}
-
-.button-group .m3e-button {
-  margin: 0;
-  border-radius: 4px;
-}
-
-.button-group .m3e-button:first-child {
-  border-radius: 24px 4px 4px 24px;
-}
-
-.button-group .m3e-button:last-child {
-  border-radius: 4px 24px 24px 4px;
-}
-
 /* =========================================
    Footer
    ========================================= */
@@ -490,4 +473,157 @@ td {
 
 [data-theme="dark"] .logo-dark {
   display: block;
+}
+.secondary-text {
+  color: var(--md-sys-color-on-surface-variant);
+}
+#development-help {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 600ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 300ms ease;
+}
+
+#development-help.hidden {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#development-help > div {
+  overflow: hidden;
+}
+/* =========================================
+   About - Personal Message Dialog
+   ========================================= */
+
+#info-dialog {
+  --md-dialog-container-color: var(--card-background);
+
+  width: min(640px, calc(100vw - 32px));
+  max-width: 640px;
+}
+
+/* Dialog content */
+#info-dialog .disclaimer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+/* Introductory message */
+#info-dialog .disclaimer-intro {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Segmented list */
+#info-dialog m3e-list {
+  width: 100%;
+}
+
+#info-dialog .m3e-list-item {
+  min-height: 84px;
+  padding-block: 6px;
+}
+
+#info-dialog .m3e-list-item__leading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  margin-right: 4px;
+}
+
+#info-dialog .m3e-list-item__leading .material-symbols-rounded {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+/* List text */
+#info-dialog .m3e-list-item__headline {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#info-dialog .m3e-list-item__supporting {
+  line-height: 1.65;
+}
+
+/* Developer note */
+#info-dialog .disclaimer-updated {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+#info-dialog .disclaimer-updated .material-symbols-rounded {
+  font-size: 18px;
+}
+
+/* Action buttons */
+#disclaimer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin: 24px 0 0;
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  #info-dialog {
+    width: calc(100vw - 24px);
+  }
+
+  #info-dialog .disclaimer-content {
+    gap: 20px;
+  }
+
+  #info-dialog .m3e-list-item {
+    min-height: 88px;
+  }
+}
+/* Project Goals segmented list */
+.project-goals-list {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.project-goals-list .m3e-list-item {
+  min-height: 80px;
+  padding-block: 8px;
+}
+
+.project-goals-list .m3e-list-item__leading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  margin-right: 4px;
+}
+
+.project-goals-list .m3e-list-item__leading .material-symbols-rounded {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.project-goals-list .m3e-list-item__headline {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+
+@media (max-width: 480px) {
+  .project-goals-list .m3e-list-item {
+    min-height: 88px;
+  }
 }

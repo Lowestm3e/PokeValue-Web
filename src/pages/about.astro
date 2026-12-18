@@ -2,6 +2,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../pages/about.css';
+import '@kyralabs/m3e-css/list.css';
+import '@kyralabs/m3e-css/button-group.css';
+
 ---
 
 <script>
@@ -14,10 +17,10 @@ import '../pages/about.css';
   import '@kyralabs/m3e-elements/snackbar-host.js';
   import '@kyralabs/m3e-elements/icon.js';
   import '@kyralabs/m3e-elements/dialog.js';
+  import '@kyralabs/m3e-elements/list.js';
+  import '@kyralabs/m3e-elements/button-group.js';
 
   document.addEventListener('DOMContentLoaded', () => {
- 
-
     // Information dialog
     const dialog = document.querySelector('#info-dialog') as
       | (HTMLElement & {
@@ -33,7 +36,55 @@ import '../pages/about.css';
     document.querySelector('#close-info-dialog')?.addEventListener('click', () => {
       dialog?.close();
     });
-  });
+
+// About page actions
+const aboutActions = document.querySelector('#about-actions');
+
+aboutActions?.addEventListener('action', (event) => {
+  const actionEvent = event as CustomEvent<{ value: string }>;
+  const action = actionEvent.detail?.value;
+
+  if (action === 'view-issue') {
+    window.open(
+      'https://github.com/Lowestm3e/PokeValue-Web/discussions/13',
+      '_blank',
+      'noopener,noreferrer'
+    );
+  }
+
+  if (action === 'scroll-top') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+// Information dialog actions
+const disclaimerActions = document.querySelector('#disclaimer-actions');
+
+disclaimerActions?.addEventListener('action', (event) => {
+  const actionEvent = event as CustomEvent<{ value: string }>;
+  const action = actionEvent.detail?.value;
+
+  if (action === 'view-issue') {
+    window.open(
+      'https://github.com/Lowestm3e/PokeValue-Web/blob/main/About.md',
+      '_blank',
+      'noopener,noreferrer'
+    );
+  }
+
+  if (action === 'external-link') {
+    window.open(
+      'https://github.com/Lowestm3e/Lowestm3e',
+      '_blank',
+      'noopener,noreferrer'
+    );
+  }
+
+  if (action === 'close') {
+    dialog?.close();
+  }
+});
+    });
 </script>
 
 <Layout title="About PokeValue">
@@ -104,69 +155,114 @@ import '../pages/about.css';
       <h1>Overview of <i>PokeValue</i></h1>
 
       <p>
-        PokeValue is an app that allows you to track your Pokémon card collection,
-        monitor its overall value, and keep all your favourite cards organised in
-        one place. Whether you're a casual collector or a dedicated Pokémon TCG
-        enthusiast, PokeValue helps you manage your collection, follow card prices,
-        and discover how much your collection is worth.
+          PokeValue is an app that allows you to track your Pokemon's card price and keep all your favourite cards organised.
+          Even if your a casual colletor or a dedicated collecter, PokeValue aims to be easy-to-use for all and always will be.
+
       </p>
 
-      <h2>Project Goals</h2>
-      <p>
-        PokeValue aims to make managing a Pokémon card collection easier and more accessible.
+<h2>Project Goals</h2>
 
-        The main goals include:
+<m3e-list label="Project goals" class="project-goals-list">
 
-        Collection Management: Give users a place to keep track of the Pokémon cards they own.
-        Value Tracking: Help users understand the estimated value of their collection.
-        Useful Insights: Present collection information in a clear and understandable way.
-        Simple Experience: Keep navigation and everyday interactions straightforward.
-        Consistent Design: Provide a modern interface across supported platforms.
-      </p>
+  <div class="m3e-list-item m3e-list-item--segmented" data-value="collection">
+    <span class="m3e-list-item__leading">
+      <span class="material-symbols-rounded" aria-hidden="true">collections_bookmark</span>
+    </span>
+    <div class="m3e-list-item__content">
+      <span class="m3e-list-item__headline">Collection Management</span>
+      <span class="m3e-list-item__supporting">
+        This is a <strong>must-have feature</strong> so users are always on top of their cards, and know everything about it.
+      </span>
+    </div>
+  </div>
 
-      <h2>Design Philosophy</h2>
-      <p>
-        PokeValue follows the principles of Material 3 Expressive, with an emphasis on clear visual hierarchy, thoughtful spacing, expressive components, and smooth interactions.
+  <div class="m3e-list-item m3e-list-item--segmented" data-value="value">
+    <span class="m3e-list-item__leading">
+      <span class="material-symbols-rounded" aria-hidden="true">monitoring</span>
+    </span>
+    <div class="m3e-list-item__content">
+      <span class="m3e-list-item__headline">Value Tracking</span>
+      <span class="m3e-list-item__supporting">
+        This is a part of two things, one it making an average from checking all services,and actually giving an reason as to why it is priced like that, without any AI.
+      </span>
+    </div>
+  </div>
 
-        The interface is designed to feel modern without becoming unnecessarily complicated. Components should serve a purpose, information should be easy to understand, and important actions should remain accessible.
+  <div class="m3e-list-item m3e-list-item--segmented" data-value="insights">
+    <span class="m3e-list-item__leading">
+      <span class="material-symbols-rounded" aria-hidden="true">insights</span>
+    </span>
+    <div class="m3e-list-item__content">
+      <span class="m3e-list-item__headline">Useful Insights</span>
+      <span class="m3e-list-item__supporting">
+        This feature shows the prices of the card in a nice Material 3 Expressive way.It is there to make sure the user knows what is going on with their cards.
+      </span>
+    </div>
+  </div>
 
-        The project uses a dark visual theme, with carefully selected colours, typography, and component styling to create a consistent experience.
-      </p>
+  <div class="m3e-list-item m3e-list-item--segmented" data-value="pricing">
+    <span class="m3e-list-item__leading">
+      <span class="material-symbols-rounded" aria-hidden="true">travel_explore</span>
+    </span>
+    <div class="m3e-list-item__content">
+      <span class="m3e-list-item__headline">Price Coverage</span>
+      <span class="m3e-list-item__supporting">
+        We want the app to check all platforms for the price, instead of it only checking Ebay or Amazon, it <strong>should</strong> checks every site that sells cards.
+      </span>
+    </div>
+  </div>
 
-      <h3>Design Inspiration</h3>
-      <p>
-        PokeValue's visual direction takes inspiration from several projects and interfaces:
+  <div class="m3e-list-item m3e-list-item--segmented" data-value="interface">
+    <span class="m3e-list-item__leading">
+      <span class="material-symbols-rounded" aria-hidden="true">palette</span>
+    </span>
+    <div class="m3e-list-item__content">
+      <span class="m3e-list-item__headline">Modern Interface</span>
+      <span class="m3e-list-item__supporting">
+        Then most important, we want a modern interface, so users can actually enjoy tracking cards, rather than it being a complex series of tasks.
+      </span>
+    </div>
+  </div>
 
-        Vivimusi PixelPlayer: Inspiration for interface composition and visual presentation.
-        WeatherMaster: Inspiration for information layout and visual clarity.
-        Gradient Weather: Inspiration for colour, atmosphere, and overall presentation.
+</m3e-list>
 
-        These projects are design references rather than templates. PokeValue aims to establish its own visual identity.
-      </p>
 
       <h2>Platforms</h2>
-      <p>PokeValue is organised into separate repositories for its different components.</p>
+      <p>PokeValue has two projects. One for the web and One for Android.</p>
 
       <h3>Android Application</h3>
       <p>
         The Android application is intended to provide the main collection-tracking experience.
 
         It is being developed as a native Android application, with a focus on platform-appropriate interactions and a Material 3 Expressive-inspired interface.
-
-        Repository: https://github.com/Lowestm3e/PokeValue-Android
       </p>
+ <button
+  type="button"
+  class="m3e-button m3e-button--tonal m3e-button--icon"
+  aria-label="View the Android repository"
+  title="View Android repository"
+  onclick="window.open('https://github.com/Lowestm3e/PokeValue-Android', '_blank', 'noopener,noreferrer')"
+>
+  <span class="m3e-icon">android</span>
+</button>
 
       <h3>Website</h3>
       <p>
         The PokeValue website serves as the project's web presence and provides information and access to project resources.
 
         It is built using Astro and the M3 Expressive Web component ecosystem.
-
-        Repository: https://github.com/Lowestm3e/PokeValue-Web
       </p>
-
+<button
+  type="button"
+  class="m3e-button m3e-button--tonal m3e-button--icon"
+  aria-label="View the Web repository"
+  title="View Web repository"
+  onclick="window.open('https://github.com/Lowestm3e/PokeValue-Web', '_blank', 'noopener,noreferrer')"
+>
+  <span class="m3e-icon">web</span>
+</button>
       <h2>Technology</h2>
-      <h4>PokeValue uses modern development and technologies.</h4>
+      <h3>PokeValue uses modern development and technologies.</h3>
 
       <table>
         <thead>
@@ -182,25 +278,58 @@ import '../pages/about.css';
         </tbody>
       </table>
 
-      <h4>Technology choices may evolve as development progresses.</h4>
+<h4 style="color: #c2c1c1;">
+  <i>Technology choices may evolve as development progresses.</i>
+</h4>
 
-      <h2>Development</h2>
+<h2>Development</h2>
+
+<p>
+  PokeValue is an independently developed project. It includes planning, testing, and refinement.
+  This project and the Android project could change as new ideas are discovered, or existing features can be improved.
+  <i>Not every planned feature will necessarily come in the next version.</i>
+</p>
+
+<button
+  type="button"
+  class="m3e-icon-button m3e-icon-button--tonal m3e-icon-button--size-m"
+  aria-label="Development help"
+  aria-pressed="false"
+  onclick="
+    const content = document.getElementById('development-help');
+    content.classList.toggle('hidden');
+    this.setAttribute('aria-pressed', !content.classList.contains('hidden'));
+  "
+>
+  <span class="m3e-icon" aria-hidden="true">tips_and_updates</span>
+</button>
+
+<div id="development-help" class="hidden" inert>
+  <div>
+    <h4>Want to help out in development?</h4>
+    <p>
+      To help out in development, you can check the GitHub Issues page or the Discussions page!
+      <strong>How can I help out?</strong>
+      You can help out by giving ideas, making code, giving design references, or helping with <i>PokeValue-Android</i>.
+    </p>
+  </div>
+</div>
+
+      <h2> Being open source</h2>
       <p>
-        PokeValue is an independently developed project. Its development includes planning, interface design, implementation, testing, and refinement.
-
-        The project may change considerably as new ideas are explored and existing features are improved.
-
-        Not every planned feature is necessarily available in every version. Development progress and available functionality should be checked through the relevant project repository.
+          PokeValue's source code is hosted on Github and always will be.
+          It uses the MIT License. Before using, copying, modifying or distributing any part of the project, read the LICENSE file
+          to make sure you know what you can do and what you cannot do.
+          Official forks <i>might</i> be supported, though do not expect much.
       </p>
-
-      <h2>Open Source</h2>
-      <p>
-        PokeValue's source code is hosted on GitHub.
-
-        The project uses the MIT License. Please read the accompanying LICENSE file before using, copying, modifying, or distributing any part of the project.
-
-        Although the project is publicly available, official forks are not supported. Development and maintenance are managed through the original project repositories.
-      </p>
+      <button
+  type="button"
+  class="m3e-button m3e-button--tonal"
+  onclick="window.open('https://github.com/Lowestm3e/PokeValue-Web/blob/main/LICENSE', '_blank', 'noopener,noreferrer')"
+>
+  <span class="m3e-icon" aria-hidden="true">policy</span>
+  Read the License
+</button>
 
       <h1>Project Information</h1>
 
@@ -219,26 +348,22 @@ import '../pages/about.css';
         </tbody>
       </table>
 
-      <div class="button-group">
-        <button
-          type="button"
-          class="m3e-button m3e-button--filled"
-          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-        >
-          <span class="m3e-icon" aria-hidden="true">arrow_upward</span>
-          Back to top
-        </button>
+<m3e-button-group
+  id="about-actions"
+  variant="standard"
+  size="s"
+  button-variant="tonal"
+  label="About actions"
+>
+  <m3e-button-group-item value="scroll-top" icon="arrow_upward">
+    Scroll Up
+  </m3e-button-group-item>
 
-        <button
-          type="button"
-          class="m3e-button m3e-button--filled"
-          onclick="window.open('https://github.com/Lowestm3e/PokeValue-Web/blob/main/About.md', '_blank')"
-        >
-          <span class="m3e-icon" aria-hidden="true">open_in_new</span>
-          View in GitHub
-        </button>
-      </div>
-    </section>
+  <m3e-button-group-item value="view-issue" icon="code">
+    View on GitHub
+  </m3e-button-group-item>
+</m3e-button-group>
+</section>
 
     <!-- Footer -->
 <footer class="site-footer">
@@ -274,33 +399,85 @@ import '../pages/about.css';
   <!-- Information dialog -->
 <m3e-dialog
   id="info-dialog"
-  headline="A Quick Message from the Dev"
-  icon="campaign"
+  headline="A message from the developer"
 >
-  This website was made for a school project where we had to create a website using HTML and CSS.
+  <div class="disclaimer-content">
+    <p class="disclaimer-intro">
+      Hey! Thanks for taking the time to visit PokeValue.
+      I wanted to share a little about the project and why I made it.
+    </p>
 
-  I also wanted to create an Android app, so I thought it would be a good idea to make a website that provides an overview of the app.
+    <m3e-list label="A personal message">
 
-  I'm a huge fan of <b><i>Material 3 Expressive</i></b>, so I found a project that brings M3E to the web and used it to build this website.
+      <!-- The idea -->
+      <div class="m3e-list-item m3e-list-item--segmented" data-value="idea">
+<span class="m3e-list-item__leading">
+  <span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>
+</span>
 
-  Expect more news and updates soon!
+        <span class="m3e-list-item__content">
+          <span class="m3e-list-item__headline">How it started</span>
+          <span class="m3e-list-item__supporting">
+              One day my teacher handed me a booklet, and in that booklet the title was <strong>"Website Development using HTML</strong>"
+              I looked through a few pages, and saw that we needed HTML, now I was and still am a begginer.
+              And I wanted to create an Android app, where you could track your Pokemon cards.
+              And here we are.
+          </span>
+        </span>
+      </div>
 
-  <button
-    onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Web/discussions/13'"
-    type="button"
-    class="m3e-button m3e-button--tonal"
-    slot="actions"
-  >
-    Send a message
-  </button>
+      <!-- The development -->
+      <div class="m3e-list-item m3e-list-item--segmented" data-value="development">
+        <span class="m3e-list-item__leading">
+          <span class="material-symbols-rounded" aria-hidden="true">code</span>
+        </span>
 
-  <button
-    type="button"
-    class="m3e-button m3e-button--outlined"
-    slot="actions"
-    id="close-info-dialog"
-  >
-    Go Back
-  </button>
+        <span class="m3e-list-item__content">
+          <span class="m3e-list-item__headline">Material 3 Expressive</span>
+          <span class="m3e-list-item__supporting">
+              I am a big fan and always will be of Material 3 Expressive, it is what I always use to design/make apps.
+              I just love how expressive and fun it is to use, so I thought I should create a website using Material 3 Expressive,
+              which is why a lot of the website is pure Material 3 Expressive.
+          </span>
+        </span>
+      </div>
+
+      <!-- Thank you -->
+      <div class="m3e-list-item m3e-list-item--segmented" data-value="thanks">
+        <span class="m3e-list-item__leading">
+          <span class="material-symbols-rounded" aria-hidden="true">star</span>
+        </span>
+
+        <span class="m3e-list-item__content">
+          <span class="m3e-list-item__headline">Thank you!</span>
+          <span class="m3e-list-item__supporting">
+              I just want to thank you if you are just here to look at the website for fun, or here to check something.
+              It means a lot and maybe you could give a star (<i>if it is good!</i>)
+          </span>
+        </span>
+      </div>
+
+    </m3e-list>
+  </div>
+
+<m3e-button-group
+  id="disclaimer-actions"
+  variant="standard"
+  size="m"
+  button-variant="tonal"
+  label="About actions"
+>
+  <m3e-button-group-item value="view-issue">
+    Get in touch
+  </m3e-button-group-item>
+
+  <m3e-button-group-item value="external-link">
+    View my Profile
+  </m3e-button-group-item>
+
+  <m3e-button-group-item value="close">
+    Close
+  </m3e-button-group-item>
+</m3e-button-group>
 </m3e-dialog>
 </Layout>

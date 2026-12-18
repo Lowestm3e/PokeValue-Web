@@ -1,0 +1,486 @@
+---
+import Layout from '../layouts/Layout.astro';
+import './security.css';
+import '@kyralabs/m3e-css/fab-menu.css';
+import '@kyralabs/m3e-css/button-group.css';
+---
+<script>
+  import '@kyralabs/m3e-elements/button-group.js';
+
+  document.addEventListener('DOMContentLoaded', () => {
+
+    // Bottom Security page actions
+    const securityActions = document.querySelector('#security-actions');
+
+    securityActions?.addEventListener('action', (event) => {
+      const action = (event as CustomEvent<{ value: string }>).detail?.value;
+
+      if (action === 'scroll-top') {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+
+      if (action === 'security-policy') {
+        window.open(
+          'https://github.com/Lowestm3e/PokeValue-Web/blob/main/SECURITY.md',
+          '_blank',
+          'noopener,noreferrer'
+        );
+      }
+    });
+
+    // Private vulnerability reporting actions
+    const reportActions = document.querySelector('#security-report-actions');
+
+    reportActions?.addEventListener('action', (event) => {
+      const action = (event as CustomEvent<{ value: string }>).detail?.value;
+
+      const destinations: Record<string, string> = {
+        'report-android': 'https://github.com/Lowestm3e/PokeValue-Android/security/advisories/new',
+        'report-website': 'https://github.com/Lowestm3e/PokeValue-Web/security/advisories/new'
+      };
+
+      const destination = destinations[action];
+
+      if (destination) {
+        window.open(destination, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+  });
+</script>
+<Layout title="Security | PokeValue">
+
+  <!-- Top App Bar -->
+  <header class="m3e-top-app-bar">
+    <div class="m3e-top-app-bar__navigation">
+      <button
+        type="button"
+        id="navigation-toggle"
+        class="m3e-icon-button m3e-icon-button--standard"
+        aria-label="Expand navigation"
+        aria-expanded="false"
+        aria-controls="pokevalue-navigation"
+      >
+        <span class="m3e-icon" aria-hidden="true">menu</span>
+      </button>
+
+      <a href="/PokeValue-Web/">
+        <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+        <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+      </a>
+    </div>
+
+    <div class="m3e-top-app-bar__actions">
+      <button
+        type="button"
+        class="m3e-icon-button m3e-icon-button--standard"
+        aria-label="Report an issue"
+        onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Web/issues/new'"
+      >
+        <span class="m3e-icon" aria-hidden="true">bug_report</span>
+      </button>
+
+      <button
+        type="button"
+        class="m3e-icon-button m3e-icon-button--standard"
+        aria-label="About PokeValue"
+        onclick="window.location.href='/PokeValue-Web/about'"
+      >
+        <span class="m3e-icon" aria-hidden="true">info</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Security Content -->
+  <main id="top" class="security-page">
+
+ <h1> Security at <i>PokeValue</i></h1>
+<button
+  type="button"
+  class="m3e-icon-button m3e-icon-button--tonal m3e-icon-button--size-m"
+  aria-label="Security information"
+  aria-pressed="false"
+  onclick="
+    const content = document.getElementById('disclaimer');
+    content.classList.toggle('hidden');
+    content.inert = content.classList.contains('hidden');
+    this.setAttribute('aria-pressed', !content.classList.contains('hidden'));
+  "
+>
+  <span class="m3e-icon" aria-hidden="true">notification_important</span>
+</button>
+
+<div id="disclaimer" class="hidden" inert>
+  <div>
+    <h5>AI Disclaimer</h5>
+
+    <p>
+      Security is important to PokeValue. Which is why we want to make sure we have no errors with our policy, so AI has written this page, to make sure 
+      any human errors are gone, and so <strong>we can provide a safe experience</strong>.
+    </p>
+  </div>
+</div>
+    <!-- Overview -->
+    <h2>Overview</h2>
+
+    <p>
+      Security matters to us. We want PokeValue to be a reliable and safe
+      project for everyone who visits the website or uses the Android
+      application.
+    </p>
+
+    <p>
+      This page explains how to ask security-related questions, report bugs
+      and privately disclose potential security vulnerabilities.
+    </p>
+
+    <p>
+      PokeValue is an ongoing project, so our security practices may change
+      as development continues.
+    </p>
+
+    <!-- Security Discussions -->
+    <h2>Security Discussions</h2>
+
+    <p>
+      Have a question about security, noticed something unusual or want
+      clarification about how something works? You can start a discussion
+      on GitHub.
+    </p>
+
+    <p>
+      When starting a discussion, explain what you are asking about and
+      include any useful details that could help us understand your concern.
+    </p>
+
+    <p>
+      Security Discussions are for general questions. Do not use them to
+      share sensitive vulnerability details or information that could put
+      other users at risk.
+    </p>
+
+    <!-- Reporting Security Issues -->
+    <h2>Reporting Security Issues</h2>
+
+    <p>
+      If you find a bug or unexpected behaviour, you can report it through
+      the appropriate GitHub Issues page.
+    </p>
+
+    <p>
+      Public issues are suitable for ordinary bugs and problems that do not
+      expose sensitive information or create a security risk.
+    </p>
+
+    <p>
+      When creating a report, try to include the following information:
+    </p>
+
+    <!-- Reporting Information Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Information</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Issue Title</td>
+          <td>A short title explaining the problem.</td>
+        </tr>
+
+        <tr>
+          <td>Explanation</td>
+          <td>What happened and what you expected to happen.</td>
+        </tr>
+
+        <tr>
+          <td>Affected Area</td>
+          <td>The page, feature or part of PokeValue involved.</td>
+        </tr>
+
+        <tr>
+          <td>Reproduction Steps</td>
+          <td>The steps needed to reproduce the problem, if possible.</td>
+        </tr>
+
+        <tr>
+          <td>Evidence</td>
+          <td>Screenshots or other useful evidence, where appropriate.</td>
+        </tr>
+
+        <tr>
+          <td>Additional Information</td>
+          <td>Anything else that could help us investigate.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Never include passwords, private information or personal data in
+      public reports.
+    </p>
+
+    <!-- Private Vulnerability Reporting -->
+    <h2>Private Vulnerability Reporting</h2>
+
+    <p>
+      Found something that could put PokeValue, its users or their
+      information at risk? Please report it privately instead of creating
+      a public GitHub Issue.
+    </p>
+
+    <p>
+      PokeValue uses GitHub's Private Vulnerability Reporting feature.
+      It allows you to send a security report directly to the repository
+      maintainers without publicly revealing the details.
+    </p>
+
+    <p>
+      You can use the appropriate link below to report a vulnerability
+      affecting either the Android application or the website.
+    </p>
+
+<m3e-button-group
+  id="security-report-actions"
+  class="security-actions"
+  variant="connected"
+  size="s"
+  button-variant="tonal"
+  label="Report a security vulnerability"
+  shape="round"
+>
+  <m3e-button-group-item
+    value="report-android"
+    icon="android"
+  >
+    Report Android Vulnerability
+  </m3e-button-group-item>
+
+  <m3e-button-group-item
+    value="report-website"
+    icon="language"
+  >
+    Report Website Vulnerability
+  </m3e-button-group-item>
+</m3e-button-group>
+
+    <p>
+      GitHub may ask you to sign in before submitting a report. Once
+      submitted, the report is shared privately with the repository
+      maintainers so they can investigate it.
+    </p>
+
+    <p>
+      Please include a clear explanation of the vulnerability, which
+      repository or feature is affected and any steps needed to reproduce
+      it. Avoid sharing passwords or unrelated personal information.
+    </p>
+
+    <p>
+      <strong>Important:</strong> Do not publish vulnerability details
+      in public discussions, issues or comments. Use the private reporting
+      links above to help keep the information confidential.
+    </p>
+
+    <!-- Security Updates -->
+    <h2>Security Updates</h2>
+
+    <p>
+      We may release security fixes and other improvements as PokeValue
+      develops. These updates can include fixes for discovered problems,
+      changes to existing features and improvements to the overall
+      reliability of the project.
+    </p>
+
+    <p>
+      Important changes may be announced through GitHub releases,
+      repository updates or other project announcements.
+    </p>
+
+    <p>
+      We recommend checking for updates regularly so you can stay informed
+      about changes to PokeValue.
+    </p>
+
+    <!-- User Responsibility -->
+    <h2>User Responsibility</h2>
+
+    <p>
+      Keeping PokeValue safe is a shared responsibility. There are a few
+      simple steps you can take when using the website, application and
+      GitHub repositories.
+    </p>
+
+    <p>We recommend that users:</p>
+
+    <ul>
+      <li>Never share passwords or private information in public discussions.</li>
+      <li>Report security vulnerabilities through private GitHub reporting.</li>
+      <li>Check that links lead to the intended PokeValue or GitHub pages.</li>
+      <li>Be careful when opening unfamiliar links or downloading files.</li>
+      <li>Use public GitHub Issues for ordinary bugs, not sensitive security reports.</li>
+    </ul>
+
+    <p>
+      Following these precautions helps protect sensitive information
+      and keeps security reports in the right place.
+    </p>
+
+    <!-- Contact and Support -->
+    <h2>Contact &amp; Support</h2>
+
+    <p>
+      Not sure where to go? Here's a quick guide:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Reason</th>
+          <th>Where to go</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>General security question</td>
+          <td>GitHub Security Discussions</td>
+        </tr>
+
+        <tr>
+          <td>Ordinary bug or website problem</td>
+          <td>GitHub Issues</td>
+        </tr>
+
+        <tr>
+          <td>Android security vulnerability</td>
+          <td>Private Vulnerability Reporting for Android</td>
+        </tr>
+
+        <tr>
+          <td>Website security vulnerability</td>
+          <td>Private Vulnerability Reporting for the website</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Thank you for taking the time to report problems and help make
+      PokeValue a safer and more reliable project.
+    </p>
+
+<m3e-button-group
+  id="security-actions"
+  class="security-actions"
+  variant="standard"
+  size="s"
+  button-variant="tonal"
+  label="Security page actions"
+>
+  <m3e-button-group-item value="scroll-top" icon="arrow_upward">
+    Scroll Up
+  </m3e-button-group-item>
+
+  <m3e-button-group-item value="security-policy" icon="code">
+    View on Github
+  </m3e-button-group-item>
+</m3e-button-group>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+
+      <div class="footer-brand">
+        <a href="/PokeValue-Web/">
+          <img class="logo-dark" src="/PokeValue-Web/logo.svg" alt="PokeValue">
+          <img class="logo-light" src="/PokeValue-Web/light-logo.svg" alt="PokeValue">
+        </a>
+
+        <p>Your Pokémon collection, valued.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/PokeValue-Web/">Home</a>
+        <a href="/PokeValue-Web/mission">Our Mission</a>
+        <a href="/PokeValue-Web/about">About</a>
+        <a href="https://github.com/Lowestm3e/PokeValue-Web">GitHub</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 PokeValue. All rights reserved.</p>
+      <p>Made with care for Pokémon collectors.</p>
+    </div>
+  </footer>
+
+  <!-- Security FAB Menu -->
+  <div class="security-fab-position">
+    <m3e-fab-menu
+      label="Security Help"
+      icon="help"
+      color="primary"
+      align="end"
+    >
+      <m3e-fab-menu-item
+        icon="message"
+        value="question"
+      >
+        Ask a Security Question
+      </m3e-fab-menu-item>
+
+      <m3e-fab-menu-item
+        icon="bug_report"
+        value="issue"
+      >
+        Report a General Bug
+      </m3e-fab-menu-item>
+
+      <m3e-fab-menu-item
+        icon="shield_lock"
+        value="vulnerability-android"
+      >
+        Report Android Vulnerability
+      </m3e-fab-menu-item>
+
+      <m3e-fab-menu-item
+        icon="language"
+        value="vulnerability-web"
+      >
+        Report Website Vulnerability
+      </m3e-fab-menu-item>
+    </m3e-fab-menu>
+  </div>
+
+</Layout>
+
+<!-- FAB Functionality -->
+<script>
+  import '@kyralabs/m3e-elements/fab-menu.js';
+
+  const securityFab = document.querySelector('m3e-fab-menu');
+
+  securityFab?.addEventListener('action', (event: Event) => {
+    const action = (event as CustomEvent<{ value: string }>).detail?.value;
+
+    const destinations: Record<string, string> = {
+      question: 'https://github.com/Lowestm3e/PokeValue-Android/discussions/1',
+      issue: 'https://github.com/Lowestm3e/PokeValue-Android/issues/new',
+      'vulnerability-android': 'https://github.com/Lowestm3e/PokeValue-Android/security/advisories/new',
+      'vulnerability-web': 'https://github.com/Lowestm3e/PokeValue-Web/security/advisories/new'
+    };
+
+    const destination = destinations[action];
+
+    if (!destination) return;
+
+    window.open(destination, '_blank', 'noopener,noreferrer');
+  });
+</script>

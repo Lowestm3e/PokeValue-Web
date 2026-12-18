@@ -1,0 +1,134 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import './update.css';
+
+import '@kyralabs/m3e-css/circular-progress.css';
+import '@kyralabs/m3e-css/button-group.css';
+---
+
+<script>
+  import '@kyralabs/m3e-elements/circular-progress.js';
+  import '@kyralabs/m3e-elements/button-group.js';
+
+  const links = document.querySelector('#external-links');
+
+  links?.addEventListener('action', (event) => {
+    const action = (event as CustomEvent<{ value: string }>).detail?.value;
+
+    const destinations: Record<string, string> = {
+      releases: 'https://github.com/Lowestm3e/PokeValue-Web/releases',
+      github: 'https://github.com/Lowestm3e/PokeValue-Web/'
+    };
+
+    const destination = destinations[action];
+
+    if (destination) {
+      window.open(destination, '_blank', 'noopener,noreferrer');
+    }
+  });
+</script>
+
+<Layout title="PokeValue is Updating">
+  <main class="update-page">
+
+    <div class="update-progress">
+      <m3e-circular-progress
+        shape="wavy"
+        thickness="thick"
+        aria-label="PokeValue is updating"
+      ></m3e-circular-progress>
+    </div>
+
+    <section class="update-content">
+      <h1>Something new is on its way.</h1>
+
+      <h2>Preparing for PokeValue 1.1.0</h2>
+
+      <p>
+        We're currently working on a major update to PokeValue.
+        This release brings improvements, refinements and new
+        features to make your collection experience even better.
+      </p>
+
+      <p>
+        The website is temporarily unavailable while we get
+        everything ready.
+      </p>
+
+<div class="update-release-date">
+  <span>Expected return in</span>
+
+  <div class="countdown" id="release-countdown">
+    <div>
+      <strong id="countdown-days">--</strong>
+      <span>Days</span>
+    </div>
+
+    <div>
+      <strong id="countdown-hours">--</strong>
+      <span>Hours</span>
+    </div>
+
+    <div>
+      <strong id="countdown-minutes">--</strong>
+      <span>Minutes</span>
+    </div>
+
+    <div>
+      <strong id="countdown-seconds">--</strong>
+      <span>Seconds</span>
+    </div>
+  </div>
+
+  <span class="countdown-date">20 December 2026</span>
+</div>
+<p>
+        <i> Please note the website may launch earlier than launch </i> 
+</p>
+<script>
+  const releaseDate = new Date('2026-12-20T10:00:00').getTime();
+
+  function updateCountdown() {
+    const remaining = releaseDate - Date.now();
+
+    if (remaining <= 0) {
+      document.querySelector('#release-countdown')!.textContent = 'We’re back!';
+      return;
+    }
+
+    const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+    const seconds = Math.floor((remaining / 1000) % 60);
+
+    document.querySelector('#countdown-days')!.textContent = String(days);
+    document.querySelector('#countdown-hours')!.textContent = String(hours).padStart(2, '0');
+    document.querySelector('#countdown-minutes')!.textContent = String(minutes).padStart(2, '0');
+    document.querySelector('#countdown-seconds')!.textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+    </section>
+
+    <m3e-button-group
+      id="external-links"
+      class="links"
+      variant="standard"
+      size="m"
+      button-variant="tonal"
+      label="Update page links"
+    >
+      <m3e-button-group-item value="releases" icon="event_upcoming">
+        View Releases
+      </m3e-button-group-item>
+
+      <m3e-button-group-item value="github" icon="code">
+        View on GitHub
+      </m3e-button-group-item>
+    </m3e-button-group>
+
+  </main>
+</Layout>
