@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 <img src="Web%20Banner.svg" width="100%" alt="PokéValue">
 
@@ -10,28 +10,17 @@
 
 ---
 
-> [!WARNING]
-> **PokéValue-Web is currently under maintenance.**
->
-> The website is temporarily unavailable while preparations are underway for the upcoming **v1.1.0 Stable Release**.
->
-> **Expected return:** 20 December 2026 at 10:00 AM (UK time).
->
-> Thank you for your patience while we get everything ready!
-
 ## 🌐 Website
 
-The PokéValue-Web website is available at:
+**[Visit PokéValue-Web](https://lowestm3e.github.io/PokeValue-Web/)**
 
-**[Open PokéValue-Web](https://lowestm3e.github.io/PokeValue-Web/)**
-
-The website acts as the companion platform for the PokéValue project, providing an overview of its development, design and goals.
+PokéValue-Web is the companion website for the PokéValue project. It provides an overview of the project, its design, development and goals.
 
 ## 📈 Development Activity
 
 [![PokéValue Development Activity](https://github.pumbas.net/api/contributions/Lowestm3e?colour=D0BCFF&bgColour=211F26&dotColour=EADDFF&days=90&borderRadius=16)](https://github.com/Lowestm3e)
 
-<sub>Recent GitHub contribution activity · Last 90 days</sub>
+<sub>GitHub contribution activity · Last 90 days</sub>
 
 ## ✨ About PokéValue
 
@@ -39,9 +28,9 @@ The website acts as the companion platform for the PokéValue project, providing
 
 The project aims to provide useful information about individual cards, including estimated market value, potential future value, rarity and other relevant details.
 
-**PokéValue-Web** is the companion website, not the Android application itself. It provides a place to explore the project, understand its design decisions and follow its development.
+**PokéValue-Web** is the companion website, rather than the Android application itself. It provides a place to explore the project, understand its design decisions and follow its development.
 
-Together, the two projects aim to create a consistent experience across Android and the web.
+Together, the two projects aim to deliver a consistent experience across Android and the web.
 
 ## 🎨 Design & Technologies
 
@@ -63,7 +52,7 @@ The M3 Expressive Web library provides the components, styling and design tokens
 
 Both projects use [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) typography and draw inspiration from Google's Material 3 Expressive design language.
 
-Although they use different technologies, the goal is to maintain a recognisable visual identity across both platforms.
+Although they use different technologies, both aim to maintain a recognisable visual identity across platforms.
 
 ## 🌱 Learning & Development
 
@@ -78,41 +67,4 @@ The aim is to keep the codebase understandable and approachable, allowing the pr
 | Technology | Purpose |
 |---|---|
 | [Astro](https://astro.build/) | Website framework |
-| [M3 Expressive for Web](https://github.com/kyra-labs/m3exp-web) | Website components and styling |
-| [Jetpack Compose](https://developer.android.com/compose) | Native Android UI |
-| [Material 3 Expressive](https://developer.android.com/develop/ui/compose/designsystems/material3) | Design system |
-| [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) | Typography |
-| HTML, CSS & JavaScript | Web development |
-| Kotlin | Android development |
-
-## 📁 Project Structure
-
-PokéValue is maintained across two separate repositories:
-
-- **[PokéValue-Web](https://github.com/Lowestm3e/PokeValue-Web)**  
-  The companion website, project overview and documentation.
-
-- **[PokéValue-Android](https://github.com/Lowestm3e/PokeValue-Android)**  
-  The native Android application.
-
-Each repository has its own development process and responsibilities.
-
-
-> [!NOTE]
-> **Educational Project**
->
-> PokéValue is developed as a school project and a practical opportunity to explore Android and web development, experiment with modern design systems and improve programming skills.
-
-## 📄 License
-
-This project is licensed under the **MIT License**.
-
-Forks and unofficial copies are not supported by the project.
-
----
-
-<div align="center">
-
-**Made with ❤️ by Lowestm3e**
-
-</div>
+| [M3 Expressive for Web](https://github.com/kyra-labs/m3exp-web) | Website
