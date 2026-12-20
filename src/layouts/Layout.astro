@@ -170,15 +170,7 @@ const selectedPage =
         localStorage.setItem('pokevalue-theme', theme);
       });
     </script>
-<script>
-  const basePath = import.meta.env.BASE_URL;
-  const updatePath = `${basePath.replace(/\/?$/, '/') }update/`;
-  const currentPath = window.location.pathname;
 
-  if (currentPath.replace(/\/+$/, '') !== updatePath.replace(/\/+$/, '')) {
-    window.location.replace(updatePath);
-  }
-</script>
   </body>
 </html>
 
