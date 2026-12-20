@@ -9,8 +9,8 @@ import '@kyralabs/m3e-css/button-group.css';
 import '@kyralabs/m3e-css/icon.css';
 
 
-const CURRENT_VERSION = '1.0.2';
-const RELEASE_TYPE = 'canary';
+const CURRENT_VERSION = '1.1.0';
+const RELEASE_TYPE = 'stable';
 const RELEASE_LABEL = RELEASE_TYPE
   .replaceAll('_', ' ')
   .replace(/\b\w/g, char => char.toUpperCase());
@@ -23,6 +23,7 @@ const RELEASE_LABEL = RELEASE_TYPE
   import '@kyralabs/m3e-elements/dialog.js';
   import '@kyralabs/m3e-elements/button-group.js';
   import '@kyralabs/m3e-elements/list.js';
+
   import {
     Morph,
     materialShape,
@@ -35,41 +36,63 @@ const RELEASE_LABEL = RELEASE_TYPE
   // =========================================
 
   document.addEventListener('DOMContentLoaded', () => {
-    
 
 // =========================================
-// Expressive Heading Shapes
+// Version Easter Egg
 // =========================================
 
-// Theming: Sunny
-const sunnyPath = document.querySelector('#theming-sunny-path');
-
-if (sunnyPath) {
-  const sunnyMorph = new Morph(
-    materialShape('Circle'),
-    materialShape('Sunny')
-  );
-
-  sunnyPath.setAttribute(
-    'd',
-    toSvgPathData(morphToPath(sunnyMorph, 1))
-  );
-}
-
-// About: Flower
-const aboutFlowerPath = document.querySelector('#about-gem-path');
-
-if (aboutFlowerPath) {
-const aboutFlowerMorph = new Morph(
-  materialShape('Circle'),
-  materialShape('SoftBurst')
+const versionRow = document.querySelector<HTMLElement>(
+  '#version-easter-egg'
 );
 
-  aboutFlowerPath.setAttribute(
-    'd',
-    toSvgPathData(morphToPath(aboutFlowerMorph, 1))
-  );
-}
+let clickCount = 0;
+
+versionRow?.addEventListener('click', (event) => {
+  // Ignore clicks originating from nested interactive elements.
+  if ((event.target as HTMLElement).closest('button, a, input')) return;
+
+  clickCount++;
+
+  if (clickCount === 7) {
+    const basePath = import.meta.env.BASE_URL;
+    window.location.href = `${basePath.replace(/\/?$/, '/')}update/`;
+  }
+});
+
+
+    // =========================================
+    // Expressive Heading Shapes
+    // =========================================
+
+    // Theming: Sunny
+    const sunnyPath = document.querySelector('#theming-sunny-path');
+
+    if (sunnyPath) {
+      const sunnyMorph = new Morph(
+        materialShape('Circle'),
+        materialShape('Sunny')
+      );
+
+      sunnyPath.setAttribute(
+        'd',
+        toSvgPathData(morphToPath(sunnyMorph, 1))
+      );
+    }
+
+    // About: Flower
+    const aboutFlowerPath = document.querySelector('#about-gem-path');
+
+    if (aboutFlowerPath) {
+      const aboutFlowerMorph = new Morph(
+        materialShape('Circle'),
+        materialShape('SoftBurst')
+      );
+
+      aboutFlowerPath.setAttribute(
+        'd',
+        toSvgPathData(morphToPath(aboutFlowerMorph, 1))
+      );
+    }
 
 
     // =========================================
@@ -84,6 +107,7 @@ const aboutFlowerMorph = new Morph(
       themeSwitch.checked =
         document.documentElement.dataset.theme === 'dark';
     }
+
 
     // =========================================
     // Information Dialog
@@ -111,7 +135,7 @@ const aboutFlowerMorph = new Morph(
 
 
     // =========================================
-    // Update Checker
+    // Version Comparison
     // =========================================
 
     function compareVersions(a: string, b: string): number {
@@ -131,6 +155,7 @@ const aboutFlowerMorph = new Morph(
 
       return 0;
     }
+
 
     // =========================================
     // Markdown Renderer
@@ -332,6 +357,7 @@ const aboutFlowerMorph = new Morph(
       return fragment;
     }
 
+
     // =========================================
     // Update Checker
     // =========================================
@@ -458,6 +484,7 @@ const aboutFlowerMorph = new Morph(
       }
     });
 
+
     // =========================================
     // Platform Detection
     // =========================================
@@ -483,6 +510,7 @@ const aboutFlowerMorph = new Morph(
 
       platformInfo.textContent = platform;
     }
+
 
     // =========================================
     // Colour Theming Snackbar
@@ -512,6 +540,7 @@ const aboutFlowerMorph = new Morph(
 
   });
 </script>
+
 
 <Layout title="Settings | PokeValue">
 
@@ -651,9 +680,9 @@ const aboutFlowerMorph = new Morph(
     <h2>About</h2>
   </div>
 
-<div class="settings-about">
+<div class="settings-about" id="version-easter-egg" role="button" tabindex="0">
             <span class="material-symbols-rounded settings-row-icon" aria-hidden="true">
-           experiment
+           published_with_changes
           </span>
   <div class="settings-info">
     <h3>Current Version</h3>
@@ -726,6 +755,7 @@ const aboutFlowerMorph = new Morph(
 
           </div>
         </div>
+        
 
       </div>
     </section>

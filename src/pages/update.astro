@@ -5,11 +5,14 @@ import './update.css';
 
 import '@kyralabs/m3e-css/circular-progress.css';
 import '@kyralabs/m3e-css/button-group.css';
+import '@kyralabs/m3e-css/linear-progress.css';
+
 ---
 
 <script>
   import '@kyralabs/m3e-elements/circular-progress.js';
   import '@kyralabs/m3e-elements/button-group.js';
+  import '@kyralabs/m3e-elements/linear-progress.js';
 
   const links = document.querySelector('#external-links');
 
@@ -28,32 +31,125 @@ import '@kyralabs/m3e-css/button-group.css';
     }
   });
 </script>
+<script>
+  const countdownStart = new Date('2026-12-20T10:00:00').getTime();
+  const releaseDate = new Date('2027-01-15T16:00:00').getTime();
+
+  const countdown = document.querySelector('#release-countdown');
+  const daysElement = document.querySelector('#countdown-days');
+  const hoursElement = document.querySelector('#countdown-hours');
+  const minutesElement = document.querySelector('#countdown-minutes');
+  const secondsElement = document.querySelector('#countdown-seconds');
+
+  const progressBar = document.querySelector('#release-progress') as HTMLElement & {
+    value: number;
+  } | null;
+
+  const progressLabel = document.querySelector('#release-progress-label');
+
+  function updateCountdown() {
+    if (
+      !countdown ||
+      !daysElement ||
+      !hoursElement ||
+      !minutesElement ||
+      !secondsElement
+    ) return;
+
+    const now = Date.now();
+    const remaining = releaseDate - now;
+
+    // Update progress
+    const totalDuration = releaseDate - countdownStart;
+    const elapsed = now - countdownStart;
+
+    const progress = Math.min(
+      100,
+      Math.max(0, (elapsed / totalDuration) * 100)
+    );
+
+    if (progressBar) {
+      progressBar.value = progress / 100;
+    }
+
+    if (progressLabel) {
+      progressLabel.textContent = `${progress.toFixed(2)}% elapsed`;
+    }
+
+    // Release reached
+    if (remaining <= 0) {
+      countdown.textContent = 'PokeValue 1.2.0 is released to the public';
+
+      if (progressLabel) {
+        progressLabel.textContent = 'Release time reached';
+      }
+
+      if (progressBar) {
+        progressBar.value = 1;
+      }
+
+      return;
+    }
+
+    // Calculate remaining time
+    const seconds = Math.floor(remaining / 1000);
+
+    const days = Math.floor(seconds / 86400);
+    const hours = Math.floor((seconds % 86400) / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    daysElement.textContent = String(days);
+    hoursElement.textContent = String(hours).padStart(2, '0');
+    minutesElement.textContent = String(minutes).padStart(2, '0');
+    secondsElement.textContent = String(secs).padStart(2, '0');
+  }
+
+  updateCountdown();
+
+  const countdownInterval = window.setInterval(() => {
+    updateCountdown();
+
+    if (Date.now() >= releaseDate) {
+      window.clearInterval(countdownInterval);
+    }
+  }, 1000);
+</script>
 
 <Layout title="PokeValue is Updating">
   <main class="update-page">
 
-    <div class="update-progress">
-      <m3e-circular-progress
-        shape="wavy"
-        thickness="thick"
-        aria-label="PokeValue is updating"
-      ></m3e-circular-progress>
-    </div>
+<div class="update-progress">
+  <m3e-linear-progress
+    id="release-progress"
+    shape="wavy"
+    thickness="thick"
+    value="100"
+    aria-label="PokeValue 1.2.0 release progress"
+  ></m3e-linear-progress>
+</div>
 
     <section class="update-content">
-      <h1>Something new is on its way.</h1>
+<div class="update-heading">
+  <span class="material-symbols-rounded" id="h1-icon" aria-hidden="true">
+    build
+  </span>
+  <h1>1.2.0 is in the works!</h1>
+</div>
+<div>
+<h2>Currently in the Dogfood Testing Phase</h2>
+  <span class="material-symbols-rounded" id="h2-icon" aria-hidden="true">
+      info
+    </span>
+</div>
+      
 
-      <h2>Preparing for PokeValue 1.1.0</h2>
+<p>
+  Development of the next major update following PokeValue 1.1.0 is still underway. Stay tuned for more updates!
+</p>
 
       <p>
-        We're currently working on a major update to PokeValue.
-        This release brings improvements, refinements and new
-        features to make your collection experience even better.
-      </p>
-
-      <p>
-        The website is temporarily unavailable while we get
-        everything ready.
+      <strong>The announced launch date is an estimate and is subject to change.</strong>
       </p>
 
 <div class="update-release-date">
@@ -81,54 +177,29 @@ import '@kyralabs/m3e-css/button-group.css';
     </div>
   </div>
 
-  <span class="countdown-date">20 December 2026</span>
+  <span class="countdown-date">15 January 2027</span>
 </div>
 <p>
-        <i> Please note the website may launch earlier than launch </i> 
+<i>The website may become available earlier or later than the anticipated launch date.</i>
 </p>
-<script>
-  const releaseDate = new Date('2026-12-20T10:00:00').getTime();
-
-  function updateCountdown() {
-    const remaining = releaseDate - Date.now();
-
-    if (remaining <= 0) {
-      document.querySelector('#release-countdown')!.textContent = 'We’re back!';
-      return;
-    }
-
-    const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((remaining / (1000 * 60)) % 60);
-    const seconds = Math.floor((remaining / 1000) % 60);
-
-    document.querySelector('#countdown-days')!.textContent = String(days);
-    document.querySelector('#countdown-hours')!.textContent = String(hours).padStart(2, '0');
-    document.querySelector('#countdown-minutes')!.textContent = String(minutes).padStart(2, '0');
-    document.querySelector('#countdown-seconds')!.textContent = String(seconds).padStart(2, '0');
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-</script>
     </section>
 
-    <m3e-button-group
-      id="external-links"
-      class="links"
-      variant="standard"
-      size="m"
-      button-variant="tonal"
-      label="Update page links"
-    >
-      <m3e-button-group-item value="releases" icon="event_upcoming">
-        View Releases
-      </m3e-button-group-item>
+<m3e-button-group
+  id="external-links"
+  class="links"
+  variant="connected"
+  size="m"
+  button-variant="tonal"
+  label="PokeValue project links"
+>
+  <m3e-button-group-item value="releases" icon="new_releases">
+    Release History
+  </m3e-button-group-item>
 
-      <m3e-button-group-item value="github" icon="code">
-        View on GitHub
-      </m3e-button-group-item>
-    </m3e-button-group>
+  <m3e-button-group-item value="github" icon="code">
+    GitHub Repository
+  </m3e-button-group-item>
+</m3e-button-group>
 
   </main>
 </Layout>

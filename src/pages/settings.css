@@ -826,3 +826,24 @@
   margin: 20px 0 0;
 }
 
+#version-easter-egg {
+  cursor: pointer;
+  transition:
+    background-color 250ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+#version-easter-egg:hover {
+  background-color: var(--m3e-sys-color-surface-container-high);
+  border-radius: 24px;
+}
+
+#version-easter-egg:active {
+  background-color: var(--m3e-sys-color-secondary-container);
+  border-radius: 20px;
+}
+
+#version-easter-egg:focus-visible {
+  outline: 2px solid var(--m3e-sys-color-primary);
+  outline-offset: 3px;
+}
