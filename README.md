@@ -1,4 +1,5 @@
- <div align="center">
+
+<div align="center">
 
 <img src="Web%20Banner.svg" width="100%" alt="PokéValue">
 
@@ -34,7 +35,7 @@ Together, the two projects aim to deliver a consistent experience across Android
 
 ## 🎨 Design & Technologies
 
-Both projects follow **Material 3 Expressive (M3E)**, Google's design system focused on expressive interfaces, typography, shapes, animations and components.
+Both projects follow **Material 3 Expressive (M3E)**, Google's design system focused on expressive interfaces, typography, shapes, motion and components.
 
 ### Android Application
 
@@ -67,4 +68,16 @@ The aim is to keep the codebase understandable and approachable, allowing the pr
 | Technology | Purpose |
 |---|---|
 | [Astro](https://astro.build/) | Website framework |
-| [M3 Expressive for Web](https://github.com/kyra-labs/m3exp-web) | Website
+| [M3 Expressive for Web](https://github.com/kyra-labs/m3exp-web) | Web components and design system |
+| [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) | Typography |
+| HTML, CSS & JavaScript | Website structure, styling and functionality |
+
+---
+
+<div align="center">
+
+**PokéValue-Web**
+
+*Your Pokémon collection, valued.* 💜
+
+</div>
