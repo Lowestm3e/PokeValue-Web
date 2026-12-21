@@ -18,5 +18,8 @@
     "@kyralabs/m3e-tokens": "^1.8.0",
     "@kyralabs/m3exp-web": "^1.8.0",
     "astro": "^7.5.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

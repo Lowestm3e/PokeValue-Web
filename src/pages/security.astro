@@ -51,6 +51,26 @@ import '@kyralabs/m3e-css/button-group.css';
 
   });
 </script>
+<script>
+  import {
+    Morph,
+    materialShape,
+    morphToPath,
+    toSvgPathData
+  } from '@kyralabs/m3e-shapes';
+
+  const shape = materialShape('Gem');
+  const morph = new Morph(shape, shape);
+
+  const path = document.querySelector('#security-shape-path');
+
+  if (path) {
+    path.setAttribute(
+      'd',
+      toSvgPathData(morphToPath(morph, 0))
+    );
+  }
+</script>
 <Layout title="Security | PokeValue">
 
   <!-- Top App Bar -->
@@ -96,7 +116,19 @@ import '@kyralabs/m3e-css/button-group.css';
 
   <!-- Security Content -->
   <main id="top" class="security-page">
+<div class="security-shape">
+  <svg
+    id="security-shape"
+    viewBox="0 0 1 1"
+    aria-hidden="true"
+  >
+    <path id="security-shape-path" />
+  </svg>
 
+  <span class="material-symbols-rounded" aria-hidden="true">
+    shield
+  </span>
+</div>
  <h1> Security at <i>PokeValue</i></h1>
 <button
   type="button"

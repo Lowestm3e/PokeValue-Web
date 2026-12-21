@@ -25,6 +25,26 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+<script>
+  import {
+    Morph,
+    materialShape,
+    morphToPath,
+    toSvgPathData
+  } from '@kyralabs/m3e-shapes';
+
+  const shape = materialShape('Pentagon');
+  const morph = new Morph(shape, shape);
+
+  const path = document.querySelector('#mission-shape-path');
+
+  if (path) {
+    path.setAttribute(
+      'd',
+      toSvgPathData(morphToPath(morph, 0))
+    );
+  }
+</script>
 
 <Layout title="Our Mission | PokeValue">
 
@@ -72,7 +92,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <!-- Mission Content -->
   <main class="mission-page">
+<div class="mission-shape">
+  <svg
+    id="mission-shape"
+    viewBox="0 0 1 1"
+    aria-hidden="true"
+  >
+    <path id="mission-shape-path" />
+  </svg>
 
+  <span class="material-symbols-rounded" aria-hidden="true">
+    rocket
+  </span>
+</div>
     <h1>Our Mission at <i>PokeValue</i></h1>
 
     <h2>Why PokeValue exists</h2>

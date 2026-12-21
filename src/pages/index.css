@@ -507,3 +507,11 @@ m3e-snackbar-host {
   --m3e-comp-snackbar-container-shadow:
     var(--m3e-sys-elevation-level3-shadow);
 }
+.banner {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 24px;
+}

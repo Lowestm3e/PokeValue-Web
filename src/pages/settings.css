@@ -10,6 +10,7 @@
    Typography
    ========================================= */
 @import '@kyralabs/m3e-css/button-group.css';
+@import '@kyralabs/m3e-css/list.css';
 .settings-container,
 .settings-container * {
   font-family: 'Google Sans Flex', sans-serif;
@@ -846,4 +847,8 @@
 #version-easter-egg:focus-visible {
   outline: 2px solid var(--m3e-sys-color-primary);
   outline-offset: 3px;
+}
+#pokevalue-snackbar .m3e-snackbar__action {
+  --m3e-button-container-color: var(--m3e-sys-color-secondary-container);
+  --m3e-button-label-text-color: var(--m3e-sys-color-on-secondary-container);
 }

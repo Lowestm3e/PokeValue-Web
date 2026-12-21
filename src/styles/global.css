@@ -110,3 +110,16 @@ m3e-navigation-item[selected] .m3e-icon {
     transition: none;
   }
 }
+
+
+/* =========================================
+   Theme-aware Banners
+   ========================================= */
+
+.banner {
+  content: url('/PokeValue-Web/light-banner.svg');
+}
+
+html[data-theme="dark"] .banner {
+  content: url('/PokeValue-Web/dark-banner.svg');
+}

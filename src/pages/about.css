@@ -627,3 +627,49 @@ td {
     min-height: 88px;
   }
 }
+/* About shape */
+.about-shape {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+}
+
+.about-shape svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: transparent;
+}
+
+#about-shape-path {
+  fill: #ffedbd;
+  stroke: none;
+}
+
+.about-shape .material-symbols-rounded {
+  position: relative;
+  z-index: 1;
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 30px;
+  line-height: 1;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  color: #805600;
+}
+
+/* Dark theme */
+html[data-theme="dark"] #about-shape-path {
+  fill: #493500;
+}
+
+html[data-theme="dark"] .about-shape .material-symbols-rounded {
+  color: #ffda8a;
+}

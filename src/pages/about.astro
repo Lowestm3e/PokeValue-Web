@@ -86,7 +86,26 @@ disclaimerActions?.addEventListener('action', (event) => {
 });
     });
 </script>
+<script>
+  import {
+    Morph,
+    materialShape,
+    morphToPath,
+    toSvgPathData
+  } from '@kyralabs/m3e-shapes';
 
+  const shape = materialShape('SoftBurst');
+  const morph = new Morph(shape, shape);
+
+  const path = document.querySelector('#about-shape-path');
+
+  if (path) {
+    path.setAttribute(
+      'd',
+      toSvgPathData(morphToPath(morph, 0))
+    );
+  }
+</script>
 <Layout title="About PokeValue">
   <main>
 
@@ -152,6 +171,19 @@ disclaimerActions?.addEventListener('action', (event) => {
 
     <!-- About content -->
     <section class="about-content">
+      <div class="about-shape">
+  <svg
+    id="about-shape"
+    viewBox="0 0 1 1"
+    aria-hidden="true"
+  >
+    <path id="about-shape-path" />
+  </svg>
+
+  <span class="material-symbols-rounded" aria-hidden="true">
+    info
+  </span>
+</div>
       <h1>Overview of <i>PokeValue</i></h1>
 
       <p>

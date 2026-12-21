@@ -9,7 +9,7 @@ import '@kyralabs/m3e-css/button-group.css';
 import '@kyralabs/m3e-css/icon.css';
 
 
-const CURRENT_VERSION = '1.1.0';
+const CURRENT_VERSION = '1.1.1';
 const RELEASE_TYPE = 'stable';
 const RELEASE_LABEL = RELEASE_TYPE
   .replaceAll('_', ' ')
@@ -53,7 +53,7 @@ versionRow?.addEventListener('click', (event) => {
 
   clickCount++;
 
-  if (clickCount === 7) {
+  if (clickCount === 6) {
     const basePath = import.meta.env.BASE_URL;
     window.location.href = `${basePath.replace(/\/?$/, '/')}update/`;
   }
@@ -425,15 +425,15 @@ versionRow?.addEventListener('click', (event) => {
 
         if (comparison === 0) {
           statusMessage =
-            `You're up to date! PokeValue ${currentVersion} is the latest stable release.`;
+            `Nothing to worry about! PokeValue ${currentVersion} is the latest stable release.`;
 
         } else if (comparison < 0) {
           statusMessage =
-            `You're ahead! PokeValue ${currentVersion} is newer than the latest GitHub release (${latestVersion}).`;
+            `You are on an public beta as PokeValue ${currentVersion} is newer than the latest stable GitHub release (${latestVersion}).`;
 
         } else {
           statusMessage =
-            `Update available: ${latestVersion}`;
+            `Re-fresh the update for the latest version: ${latestVersion}`;
         }
 
         const message = document.createElement('p');
@@ -512,32 +512,33 @@ versionRow?.addEventListener('click', (event) => {
     }
 
 
-    // =========================================
-    // Colour Theming Snackbar
-    // =========================================
+// =========================================
+// Colour Theming Snackbar
+// =========================================
 
-    const customiseButton = document.querySelector<HTMLButtonElement>(
-      '#customise-colours'
-    );
+const customiseButton = document.querySelector<HTMLElement>(
+  '#customise-colours'
+);
 
-    const snackbar = document.querySelector<
-      HTMLElement & {
-        showSnackbar: (options: {
-          message: string;
-          actionLabel: string;
-          duration: 'short' | 'long' | 'indefinite';
-        }) => Promise<'action-performed' | 'dismissed'>;
-      }
-    >('#pokevalue-snackbar');
+const snackbar = document.querySelector<
+  HTMLElement & {
+    showSnackbar: (options: {
+      message: string;
+      actionLabel: string;
+      duration: 'short' | 'long' | 'indefinite';
+    }) => Promise<'action-performed' | 'dismissed'>;
+  }
+>('#pokevalue-snackbar');
 
-    customiseButton?.addEventListener('click', () => {
-      void snackbar?.showSnackbar({
-        message: 'Colour theming is not available yet, and will be added in a future update.',
-        actionLabel: 'Dismiss',
-        duration: 'short'
-      });
-    });
+customiseButton?.addEventListener('click', async () => {
+  if (!snackbar) return;
 
+  await snackbar.showSnackbar({
+    message: 'Custom colour themes are coming in a future update.',
+    actionLabel: 'Got it',
+    duration: 'short'
+  });
+});
   });
 </script>
 
@@ -759,7 +760,6 @@ versionRow?.addEventListener('click', (event) => {
 
       </div>
     </section>
-
 <!-- Information Dialog -->
 <m3e-dialog
   id="info-dialog"

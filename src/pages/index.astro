@@ -133,10 +133,10 @@ import '../pages/index.css';
       </div>
     </header>
 
-    <!-- Hero -->
-    <h1>PokeValue</h1>
-    <h2><i>More than just tracking cards</i></h2>
-    <img class="badges" src="/PokeValue-Web/badges.svg" alt="PokeValue badges">
+<!-- Hero -->
+<img class="banner" src="/PokeValue-Web/light-banner.svg" alt="PokeValue banner">
+
+<img class="badges" src="/PokeValue-Web/badges.svg" alt="PokeValue badges">
 
     <!-- Download button -->
     <m3e-split-button
@@ -164,14 +164,12 @@ import '../pages/index.css';
       by seeing their current price, future price and so much more.
     </p>
 
-    <button
-      type="button"
-      class="m3e-button m3e-button--tonal"
-      onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Android/blob/main/WhatisPokevalue.md'"
-    >
-      <span class="m3e-icon">help</span>
-      Learn More
-    </button>
+<a
+  href={`${import.meta.env.BASE_URL}about`}
+  class="m3e-button m3e-button--tonal"
+>
+  More about us
+</a>
 
     <!-- Our Mission -->
     <h3>Our Mission</h3>
@@ -181,16 +179,12 @@ import '../pages/index.css';
       that users can track Pokemon cards with ease, whilst not having to worry
       about privacy.
     </p>
-
-    <button
-      type="button"
-      class="m3e-button m3e-button--tonal"
-      onclick="window.location.href='https://github.com/Lowestm3e/PokeValue-Android/blob/main/Mission.md'"
-    >
-      <span class="m3e-icon">rocket</span>
-      Learn more about the Mission
-    </button>
-
+<a
+  href={`${import.meta.env.BASE_URL}mission`}
+  class="m3e-button m3e-button--tonal"
+>
+  Learn more about the Mission
+</a>
     <!-- What Makes Us Different? -->
     <h3>What Makes Us Different?</h3>
 

@@ -118,7 +118,15 @@ import '@kyralabs/m3e-css/linear-progress.css';
 
 <Layout title="PokeValue is Updating">
   <main class="update-page">
-
+<button
+  type="button"
+  onclick="window.location.href='/PokeValue-Web/settings'"
+  id="back-to-home"
+  class="m3e-icon-button m3e-icon-button--tonal m3e-icon-button--size-s"
+  aria-label="back"
+>
+  <span class="m3e-icon" aria-hidden="true">arrow_left</span>
+</button>
 <div class="update-progress">
   <m3e-linear-progress
     id="release-progress"
