@@ -1,4 +1,3 @@
-
 ---
 import Layout from '../layouts/Layout.astro';
 import '../pages/index.css';
@@ -12,6 +11,8 @@ import '../pages/index.css';
   import '@kyralabs/m3e-elements/loading-indicator.js';
   import '@kyralabs/m3e-elements/slider.js';
   import '@kyralabs/m3e-elements/snackbar-host.js';
+  import '@kyralabs/m3e-elements/dialog.js';
+  import '@kyralabs/m3e-elements/button-group.js';
 
   const links: Record<string, string> = {
     android: 'https://github.com/Lowestm3e/PokeValue-Android/releases',
@@ -80,8 +81,34 @@ import '../pages/index.css';
       window.addEventListener('load', hideLoadingIndicator, {
         once: true
       });
-    }
+    }    
   });
+  const christmasDialog = document.querySelector<HTMLElement & {
+  show(): void;
+  close(): void;
+}>('#christmas-dialog');
+
+const openChristmasButton = document.querySelector<HTMLButtonElement>(
+  '#open-christmas-dialog'
+);
+
+const christmasGroup = christmasDialog?.querySelector('m3e-button-group');
+
+openChristmasButton?.addEventListener('click', () => {
+  christmasDialog?.show();
+});
+
+christmasGroup?.addEventListener('action', (event: Event) => {
+  const value = (event as CustomEvent<{ value: string }>).detail.value;
+
+  if (value === 'close') {
+    christmasDialog?.close();
+  }
+
+  if (value === 'celebrate') {
+    window.open('https://github.com/Lowestm3e/PokeValue-Web', '_blank', 'noopener,noreferrer');
+  }
+});
 </script>
 
 <Layout title="PokeValue">
@@ -121,6 +148,15 @@ import '../pages/index.css';
         >
           <span class="m3e-icon">bug_report</span>
         </button>
+<button
+  type="button"
+  id="open-christmas-dialog"
+  class="m3e-icon-button m3e-icon-button--standard"
+  aria-label="Christmas"
+>
+  <span class="m3e-icon" aria-hidden="true">celebration</span>
+</button>
+        
 
         <button
           type="button"
@@ -235,3 +271,32 @@ import '../pages/index.css';
   <!-- Snackbar -->
   <m3e-snackbar-host id="pokevalue-snackbar"></m3e-snackbar-host>
 </Layout>
+<m3e-dialog id="christmas-dialog" variant="basic">
+  <div class="christmas-dialog__header">
+    <span class="m3e-icon">park</span>
+    <div class="m3e-dialog__headline">
+      Merry Christmas!
+    </div>
+    </div>
+
+  <div class="m3e-dialog__content">
+      Hi there its the dev, even though I don't celebrate Christmas I just wanna say thanks for anyone who is seeing this website
+      And a happy happy christmas, and hope you enjoy and rest!
+  </div>
+
+<div class="m3e-dialog__actions">
+  <m3e-button-group
+    variant="standard"
+    button-variant="tonal"
+    size="s"
+    label="Christmas actions"
+  >
+    <m3e-button-group-item value="close">
+      Close
+    </m3e-button-group-item>
+    <m3e-button-group-item value="celebrate">
+      Give me a gift
+    </m3e-button-group-item>
+  </m3e-button-group>
+</div>
+</m3e-dialog>

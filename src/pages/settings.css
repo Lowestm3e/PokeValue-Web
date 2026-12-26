@@ -831,7 +831,8 @@
   cursor: pointer;
   transition:
     background-color 250ms cubic-bezier(0.2, 0, 0, 1),
-    border-radius 250ms cubic-bezier(0.2, 0, 0, 1);
+    border-radius 350ms cubic-bezier(0.2, 0, 0, 1),
+    transform 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 #version-easter-egg:hover {
@@ -842,6 +843,7 @@
 #version-easter-egg:active {
   background-color: var(--m3e-sys-color-secondary-container);
   border-radius: 20px;
+  transform: scale(0.985);
 }
 
 #version-easter-egg:focus-visible {

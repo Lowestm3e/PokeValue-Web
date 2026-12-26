@@ -11,6 +11,7 @@
 @import '@kyralabs/m3e-css/snackbar.css';
 @import '@kyralabs/m3e-css/surface.css';
 @import '@kyralabs/m3e-css/divider.css';
+@import '@kyralabs/m3e-css/button-group.css';
 
 /* Font registration */
 @font-face {
@@ -514,4 +515,12 @@ m3e-snackbar-host {
   height: auto;
   object-fit: contain;
   margin: 0 auto 24px;
+}
+
+.christmas-dialog__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
 }
